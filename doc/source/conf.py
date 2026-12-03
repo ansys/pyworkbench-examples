@@ -1,17 +1,14 @@
 """Sphinx documentation configuration file."""
 
-from datetime import datetime
 import os
 import pathlib
 import shutil
-from typing import List
+from datetime import datetime
 
 import sphinx
+from ansys_sphinx_theme import get_version_match
 from sphinx.util import logging
 from sphinx.util.display import status_iterator
-
-from ansys_sphinx_theme import get_version_match
-
 
 # Project information
 project = "pymechanical-multiworkflow-examples"
@@ -142,7 +139,7 @@ nbsphinx_prolog = """
 
 # -- Sphinx application setup ------------------------------------------------
 
-def copytree(src: pathlib.Path, dst: pathlib.Path, excluded: List[str]):
+def copytree(src: pathlib.Path, dst: pathlib.Path, excluded: list[str]):
     """
     Recursively copy a directory tree using pathlib.
 
