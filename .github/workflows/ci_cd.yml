@@ -56,6 +56,7 @@ jobs:
       - uses: ansys/actions/doc-style@v11
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+          use-python-cache: false
 
   doc-build:
     name: "Build documentation"
