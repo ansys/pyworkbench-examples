@@ -60,7 +60,7 @@ jobs:
 
   doc-build:
     name: "Build documentation"
-    runs-on: [self-hosted, pyworkbench]
+    runs-on: [self-hosted, pysherlock]
     needs: [doc-style]
     steps:
 
