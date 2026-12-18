@@ -54,7 +54,6 @@ exclude_patterns = [
 
 source_suffix = {
     ".rst": "restructuredtext",
-    ".mystnb": "jupyter_notebook",
     ".md": "markdown",
 }
 
@@ -89,7 +88,6 @@ html_css_files = [
 # Configuration for nbsphinx
 nbsphinx_execute = "always"
 nbsphinx_custom_formats = {
-    ".mystnb": ["jupytext.reads", {"fmt": "mystnb"}],
     ".py": ["jupytext.reads", {"fmt": ""}],
 }
 nbsphinx_allow_errors = True
