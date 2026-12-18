@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  MAIN_PYTHON_VERSION: '3.11'
+  MAIN_PYTHON_VERSION: '3.13'
   DOCUMENTATION_CNAME: 'examples.workbench.docs.pyansys.com'
   VTK_OSMESA_VERSION: '9.3.1'
 
@@ -60,7 +60,7 @@ jobs:
 
   doc-build:
     name: "Build documentation"
-    runs-on: [self-hosted, pyworkbench]
+    runs-on: [self-hosted, pysherlock]
     needs: [doc-style]
     steps:
 
@@ -93,12 +93,6 @@ jobs:
           uv venv .venv --seed --python ${{ env.MAIN_PYTHON_VERSION }}
           uv pip install -r requirements/requirements_examples.txt
           uv pip install -r requirements/requirements_doc.txt
-
-      - name: "Configure graphic dependencies"
-        working-directory: pyworkbench-examples
-        run: |
-          uv pip uninstall vtk
-          uv pip install --index-url https://wheels.vtk.org vtk-osmesa==${{ env.VTK_OSMESA_VERSION }}
 
       - name: "Build HTML documentation"
         working-directory: pyworkbench-examples

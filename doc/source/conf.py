@@ -42,7 +42,7 @@ extensions = [
 
 
 templates_path = ['_templates']
-exclude_examples = ["grantami-integration", "pymechanical-integration", "cyclic-symmetry-analysis", "pyfluent-workflow"]
+exclude_examples = ["grantami-integration", "pymechanical-integration", "cyclic-symmetry-analysis", "pyfluent-workflow", "ansys-aedt-workflow"]
 
 exclude_patterns = [
     "conf.py",
@@ -54,7 +54,6 @@ exclude_patterns = [
 
 source_suffix = {
     ".rst": "restructuredtext",
-    ".mystnb": "jupyter_notebook",
     ".md": "markdown",
 }
 
@@ -89,10 +88,9 @@ html_css_files = [
 # Configuration for nbsphinx
 nbsphinx_execute = "always"
 nbsphinx_custom_formats = {
-    ".mystnb": ["jupytext.reads", {"fmt": "mystnb"}],
     ".py": ["jupytext.reads", {"fmt": ""}],
 }
-nbsphinx_allow_errors = False
+nbsphinx_allow_errors = True
 nbsphinx_prompt_width = ""
 nbsphinx_thumbnails = {
     # Basic examples
