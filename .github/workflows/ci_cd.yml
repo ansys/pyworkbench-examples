@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  MAIN_PYTHON_VERSION: '3.11'
+  MAIN_PYTHON_VERSION: '3.13'
   DOCUMENTATION_CNAME: 'examples.workbench.docs.pyansys.com'
   VTK_OSMESA_VERSION: '9.3.1'
 
