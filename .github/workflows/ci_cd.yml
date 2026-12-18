@@ -98,7 +98,7 @@ jobs:
         working-directory: pyworkbench-examples
         run: |
           uv pip uninstall vtk
-          uv pip install --index-url https://wheels.vtk.org vtk-osmesa==${{ env.VTK_OSMESA_VERSION }}
+          uv pip install --index-url https://wheels.vtk.org vtk-osmesa
 
       - name: "Build HTML documentation"
         working-directory: pyworkbench-examples
