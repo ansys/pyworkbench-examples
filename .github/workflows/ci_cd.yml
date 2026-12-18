@@ -94,12 +94,6 @@ jobs:
           uv pip install -r requirements/requirements_examples.txt
           uv pip install -r requirements/requirements_doc.txt
 
-      - name: "Configure graphic dependencies"
-        working-directory: pyworkbench-examples
-        run: |
-          uv pip uninstall vtk
-          uv pip install --index-url https://wheels.vtk.org vtk-osmesa
-
       - name: "Build HTML documentation"
         working-directory: pyworkbench-examples
         run: |
