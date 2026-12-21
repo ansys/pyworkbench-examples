@@ -42,7 +42,7 @@ extensions = [
 
 
 templates_path = ['_templates']
-exclude_examples = ["grantami-integration", "pymechanical-integration", "cyclic-symmetry-analysis", "pyfluent-workflow", "ansys-aedt-workflow", "ansys-fluent-workflow"]
+exclude_examples = ["grantami-integration", "pymechanical-integration", "cyclic-symmetry-analysis", "pyfluent-workflow", "ansys-aedt-workflow", "ansys-fluent-workflow", "axisymmetric-rotor"]
 
 exclude_patterns = [
     "conf.py",
