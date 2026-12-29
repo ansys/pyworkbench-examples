@@ -15,7 +15,6 @@ concurrency:
 env:
   MAIN_PYTHON_VERSION: '3.13'
   DOCUMENTATION_CNAME: 'examples.workbench.docs.pyansys.com'
-  VTK_OSMESA_VERSION: '9.3.1'
 
 jobs:
 
@@ -69,17 +68,6 @@ jobs:
         with:
           path: pyworkbench-examples
 
-      - name: "Checkout examples data"
-        uses: actions/checkout@v7
-        with:
-          repository: ansys/example-data
-          path: data
-
-      - name: "Copy additional data into PyWorkbench"
-        run: |
-          Copy-Item -Path "data\pyworkbench\*" -Destination "pyworkbench-examples\examples" -Recurse -Force
-          Get-ChildItem -Path "pyworkbench-examples\examples" -Recurse
-
       - name: "Setup uv"
         uses: astral-sh/setup-uv@v7
         with:
@@ -97,7 +85,7 @@ jobs:
       - name: "Build HTML documentation"
         working-directory: pyworkbench-examples
         run: |
-          .\.venv\Scripts\python.exe -m sphinx doc/source "doc/_build/html" --color -v -b html
+          uv run python -m sphinx doc/source "doc/_build/html" --color -v -b html
         env:
           REMOTING_SERVER_ADDRESS: "localhost"
 
@@ -110,7 +98,7 @@ jobs:
       - name: "Clean tasks"
         if: ${{ always() }}
         run: |
-          $processNames = @("ANSYS", "ANSYS241", "AnsysWBU", "AnsysFWW", "RunWB2")
+          $processNames = @("AnsysWBU", "AnsysFW", "AnsysFWW", "RunWB2")
           $foundAnyProcess = $false
 
           foreach ($processName in $processNames) {

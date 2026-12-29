@@ -1,36 +1,21 @@
 # Copyright (C) 2023 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
-# SPDX-License-Identifier: MIT
-#
-#
-# Permission is hereby granted, free of charge, to any person obtaining a copy
-# of this software and associated documentation files (the "Software"), to deal
-# in the Software without restriction, including without limitation the rights
-# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-# copies of the Software, and to permit persons to whom the Software is
-# furnished to do so, subject to the following conditions:
-#
-# The above copyright notice and this permission notice shall be included in all
-# copies or substantial portions of the Software.
-#
-# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-# SOFTWARE.
+r"""
+Solve both 2D general axisymmetric rotor and 3D rotor models
+------------------------------------------------------------
 
-# # Axisymmetric rotor
-
-# This notebook demonstrates the process of running a Workbench service on a local machine to solve both 2D general axisymmetric rotor and 3D rotor models using PyMechanical.
-# It includes steps for uploading project files, executing scripts, downloading results, and displaying output images.
-
+This example demonstrates running PyWorkbench service to solve rotor models using PyMechanical.
+It includes steps for uploading files, executing scripts, downloading results, and displaying output images.
+"""
+# sphinx_gallery_start_ignore
+# sphinx_gallery_thumbnail_path = "_static/thumbnails/axisymmetric-rotor.png"
+# sphinx_gallery_end_ignore
 import os
 import pathlib
 
 from ansys.workbench.core import launch_workbench
 from ansys.mechanical.core import connect_to_mechanical
 
+#%%
 # Launch the Workbench service on the local machine using specific options.
 # Define the working directory and subdirectories for assets, scripts, and geometry databases (agdb).
 # The `launch_workbench` function starts a Workbench session with the specified directory.
@@ -43,12 +28,14 @@ scripts = workdir / "scripts"
 wb = launch_workbench(client_workdir=str(workdir.absolute()), use_insecure_connection=True)
 current_directory = os.getcwd()
 
+#%%
 # Upload the project files to the server using the `upload_file_from_example_repo` method.
 # The files uploaded are `axisymmetric_model.agdb`, `rotor_3d_model.agdb`.
 
 wb.upload_file_from_example_repo("axisymmetric-rotor/agdb/axisymmetric_model.agdb")
 wb.upload_file_from_example_repo("axisymmetric-rotor/agdb/rotor_3d_model.agdb")
 
+#%%
 # Execute a Workbench script (`project.wbjn`) to define the project and load the geometry.
 # The log file is set to `wb_log_file.log` and the name of the system created is stored in `sys_name` and printed.
 
@@ -57,6 +44,7 @@ wb.set_log_file(log_file)
 sys_name = wb.run_script_file(str(assets / "project.wbjn"), log_level='info')
 print(sys_name)
 
+#%%
 # Start a PyMechanical server for the system and create a PyMechanical client session to solve the 2D general axisymmetric rotor model.
 # The project directory is printed to verify the connection.
 
@@ -66,6 +54,7 @@ mechanical = connect_to_mechanical(ip='localhost', port=server_port)
 
 print(mechanical.project_directory)
 
+#%%
 # Read and execute the script `axisymmetric_rotor.py` via the PyMechanical client to mesh and solve the 2D general axisymmetric rotor model.
 # The output of the script is printed.
 
@@ -74,6 +63,7 @@ with open(scripts / "axisymmetric_rotor.py") as sf:
 mech_output = mechanical.run_python_script(mech_script)
 print(mech_output)
 
+#%%
 # Specify the Mechanical directory for the Modal Campbell Analysis and fetch the working directory path.
 # Download the solver output file (`solve.out`) from the server to the client's current working directory and print its contents.
 
@@ -98,6 +88,7 @@ if os.path.exists(solve_out_path):
 else:
     print(f"error: solver output file {solve_out_path} was not generated.")
 
+#%%
 # Specify the Mechanical directory path for the Modal Campbell Analysis and fetch the image directory path.
 # Download an image file (`tot_deform_2D.png`) from the server to the client's current working directory and display it using `matplotlib`.
 
@@ -122,7 +113,9 @@ def display_image(path):
 image_name = "tot_deform_2D.png"
 image_path_server = get_image_path(image_name)
 
+#%%
 # disable image export or it will fail on github build agent due to graphics context
+
 if False and image_path_server != "":
     local_file_path_list = mechanical.download(
         image_path_server, target_dir=current_directory
@@ -132,6 +125,7 @@ if False and image_path_server != "":
 
     display_image(image_local_path)
 
+#%%
 # Specify the Mechanical directory for the Unbalance Response Analysis and fetch the working directory path.
 # Download the solver output file (`solve.out`) from the server to the client's current working directory and print its contents.
 
@@ -155,12 +149,12 @@ if os.path.exists(solve_out_path):
 else:
     print(f"error: solver output file {solve_out_path} was not generated.")
 
+#%%
 # You can save, archive and download the project using `download_project_archive()` method.
 
-# +
 #wb.download_project_archive("test_name", show_progress=True)
-# -
 
+#%%
 # Start a PyMechanical server for the 3D rotor model system and create a PyMechanical client session.
 # The project directory is printed to verify the connection.
 
@@ -170,6 +164,7 @@ mechanical = connect_to_mechanical(ip='localhost', port=server_port)
 
 print(mechanical.project_directory)
 
+#%%
 # Read and execute the script `rotor_3d.py` via the PyMechanical client to mesh and solve the 3D rotor model.
 # The output of the script is printed.
 
@@ -178,6 +173,7 @@ with open(scripts / "rotor_3d.py") as sf:
 mech_output = mechanical.run_python_script(mech_script)
 print(mech_output)
 
+#%%
 # Specify the Mechanical directory for the Modal Campbell Analysis and fetch the working directory path.
 # Download the solver output file (`solve.out`) from the server to the client's current working directory and print its contents.
 
@@ -201,6 +197,7 @@ if os.path.exists(solve_out_path):
 else:
     print(f"error: solver output file {solve_out_path} was not generated.")
 
+#%%
 # Specify the Mechanical directory path for the Modal Campbell Analysis and fetch the image directory path.
 # Download an image file (`tot_deform_3D.png`) from the server to the client's current working directory and display it using `matplotlib`.
 
@@ -225,7 +222,9 @@ def display_image(path):
 image_name = "tot_deform_3D.png"
 image_path_server = get_image_path(image_name)
 
+#%%
 # disable image export or it will fail on github build agent due to graphics context
+
 if False and image_path_server != "":
     local_file_path_list = mechanical.download(
         image_path_server, target_dir=current_directory
@@ -258,6 +257,7 @@ if os.path.exists(solve_out_path):
 else:
     print(f"error: solver output file {solve_out_path} was not generated.")
 
+#%%
 # Download all the files from the server to the current working directory for the 3D rotor model.
 # Verify the source path for the directory and copy all files from the server to the client.
 
@@ -274,6 +274,7 @@ destination_dir = target_dir2
 for file in glob.glob(source_dir + '/*'):
     shutil.copy(file, destination_dir)
 
+#%%
 # Finally, call the `exit` method on both the PyMechanical and Workbench clients to gracefully shut down the services.
 
 mechanical.exit()
