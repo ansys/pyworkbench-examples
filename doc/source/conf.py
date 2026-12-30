@@ -2,8 +2,8 @@
 
 import os
 import pathlib
-
 from datetime import datetime
+
 from ansys_sphinx_theme import get_version_match
 
 # Project information

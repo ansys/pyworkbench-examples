@@ -52,6 +52,7 @@ Mechanical Use Case: Inverse-Solving Analysis of a Rotor Fan Blade with Disk
 # sphinx_gallery_end_ignore
 import os
 import pathlib
+import sys
 
 from ansys.mechanical.core import launch_mechanical
 from ansys.mechanical.core.examples import download_file

@@ -229,14 +229,6 @@ print(f"Images are stored on the server at: {result_image_dir_server}")
 def get_image_path(image_name):
     return os.path.join(result_image_dir_server, image_name)
 
-def display_image(path):
-    print(f"Printing {path} using matplotlib")
-    image1 = mpimg.imread(path)
-    plt.figure(figsize=(15, 15))
-    plt.axis("off")
-    plt.imshow(image1)
-    plt.show()
-
 image_name = "tot_deform_3D.png"
 image_path_server = get_image_path(image_name)
 
