@@ -39,7 +39,6 @@ from ansys.workbench.core import launch_workbench
 # The `launch_workbench` function starts a Workbench session with the specified directories.
 
 workdir = pathlib.Path("__file__").parent
-
 assets = workdir / "assets"
 scripts = workdir / "scripts"
 
@@ -56,13 +55,9 @@ wb.upload_file(str(assets / "10_1000_Pulse_short.csv"))
 
 #%%
 # Execute a Workbench script (`project.wbjn`) to define the project and load the geometry using the `run_script_file` method.
-# The `set_log_file` method is used to direct the logs to `wb_log_file.log`.
-#
 # **Note**: For full-scale simulation use `TVR14471_V.wbpz` in line 7 of `project.wbjn`
 
-log_path = 'wblog.txt'
-wb.set_log_file(log_path)
-wb.run_script_file(str(assets / "project.wbjn"), log_level='info')
+wb.run_script_file(str(assets / "project.wbjn"))
 
 #%%
 # Start a Mechanical and AEDT client sessions to solve the Transient Electro-Thermal Simulation.
@@ -70,11 +65,9 @@ wb.run_script_file(str(assets / "project.wbjn"), log_level='info')
 #
 # **Note**: Disable the Distribution of the solution in Ansys Mechanical. For Full scale simulation use `10_1000_Pulse.csv` in line 232 of `DC_Cond_ThermTransient_VariableTimeStep.py`
 
-wb.run_script_file(str(scripts / "DC_Cond_ThermTransient_VariableTimeStep.py"), log_level='info')
+wb.run_script_file(str(scripts / "DC_Cond_ThermTransient_VariableTimeStep.py"))
 
 #%%
-# Shutdown the Ansys Workbench server session
+# Shutdown Workbench server session
 
 wb.exit()
-
-

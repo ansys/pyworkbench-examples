@@ -426,4 +426,3 @@ logging.info("Temperature plot extraction end")
 
 ClearUserDir(counter)
 logging.shutdown()
-
