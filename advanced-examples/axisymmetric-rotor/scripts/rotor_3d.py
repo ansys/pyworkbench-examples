@@ -20,6 +20,8 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
+# ruff: noqa
+
 """ .. _ref_example_03_td_014:
 
 Rotordynamics of a shaft assembly based on a representative model of Nelson-Vaugh rotor
@@ -42,9 +44,6 @@ between the general axisymmetric model and 3D solid model.
 import json
 import os
 import os.path
-import string
-
-from Ansys.ACT.Automation import Mechanical
 
 ###################################################################################
 # Configure graphics for image export

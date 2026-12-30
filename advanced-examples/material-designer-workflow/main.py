@@ -30,7 +30,6 @@ analysis and receive the corresponding simulation output via PyWorkbench on a lo
 # sphinx_gallery_start_ignore
 # sphinx_gallery_thumbnail_path = "_static/thumbnails/material-designer-workflow.png"
 # sphinx_gallery_end_ignore
-import os
 import pathlib
 
 from ansys.workbench.core import launch_workbench

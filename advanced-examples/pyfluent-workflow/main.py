@@ -32,7 +32,7 @@ designing the junction properly.
 """
 #%%
 # This example uses Pyfluent settings objects API's.
-# 
+#
 # Problem description:
 #    A cold fluid at 20 deg C flows into the pipe through a large inlet. It then mixes
 #    with a warmer fluid at 40 deg C that enters through a smaller inlet located at
@@ -48,9 +48,10 @@ designing the junction properly.
 # sphinx_gallery_thumbnail_path = "_static/thumbnails/pyfluent-workflow.png"
 # sphinx_gallery_end_ignore
 import pathlib
-from ansys.workbench.core import launch_workbench
+
 import ansys.fluent.core as pyfluent
 from ansys.fluent.core import examples
+from ansys.workbench.core import launch_workbench
 
 #%%
 # Launch PyWorkbench service and use the script directory as client directory.

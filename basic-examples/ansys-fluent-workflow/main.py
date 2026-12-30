@@ -47,6 +47,7 @@ This examples utilizes Workbench script, Fluent TUI journal files to set up and 
 # sphinx_gallery_thumbnail_path = "_static/thumbnails/ansys-fluent-workflow.png"
 # sphinx_gallery_end_ignore
 import pathlib
+
 from ansys.workbench.core import launch_workbench
 
 #%%

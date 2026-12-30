@@ -20,6 +20,8 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
+# ruff: noqa
+
 """ .. _ref_example_04_td_013:
 
 Centrifugal Impeller Analysis Using Cyclic Symmetry and Linear Perturbation
@@ -39,14 +41,9 @@ Pressure, Rotational Velocity and Thermal Condition are applied.
 
 """
 
+import json
 import os
 import os.path
-import tempfile
-import string
-import time
-import json
-
-from Ansys.ACT.Automation import Mechanical
 
 # Store all main tree nodes as variables
 GEOM = ExtAPI.DataModel.Project.Model.Geometry

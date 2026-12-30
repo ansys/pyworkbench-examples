@@ -30,7 +30,7 @@ This example demonstrates using Workbench and Electronic Desktop to solve highly
 # sphinx_gallery_thumbnail_path = "_static/thumbnails/ansys-aedt-workflow.png"
 # sphinx_gallery_end_ignore
 import pathlib
-import os
+
 from ansys.workbench.core import launch_workbench
 
 #%%

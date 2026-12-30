@@ -34,8 +34,9 @@ This example showcases PyWorkbench capabilities such as logging, file uploading/
 # sphinx_gallery_start_ignore
 # sphinx_gallery_thumbnail_path = "_static/thumbnails/basic-operations.png"
 # sphinx_gallery_end_ignore
-import pathlib
 import os
+import pathlib
+
 from ansys.workbench.core import launch_workbench
 
 #%%

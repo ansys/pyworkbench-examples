@@ -32,8 +32,8 @@ This example demonstrates using PyWorkbench to manage projects on a remote host,
 import os
 import pathlib
 
-from ansys.workbench.core import launch_workbench
 from ansys.mechanical.core import connect_to_mechanical
+from ansys.workbench.core import launch_workbench
 
 #%%
 # Launch the Workbench service on a remote host machine, specifying the remote host machine name and user login credentials.
@@ -91,8 +91,8 @@ print(mech_output)
 # The path where all solver files are stored on the server is printed.
 # Download the solver output file (`solve.out`) from the server to the client's current working directory and print its contents.
 
-mechanical.run_python_script(f"solve_dir=ExtAPI.DataModel.AnalysisList[5].WorkingDir")
-result_solve_dir_server = mechanical.run_python_script(f"solve_dir")
+mechanical.run_python_script("solve_dir=ExtAPI.DataModel.AnalysisList[5].WorkingDir")
+result_solve_dir_server = mechanical.run_python_script("solve_dir")
 print(f"All solver files are stored on the server at: {result_solve_dir_server}")
 
 solve_out_path = os.path.join(result_solve_dir_server, "solve.out")
@@ -117,8 +117,8 @@ os.remove(solve_out_local_path)
 from matplotlib import image as mpimg
 from matplotlib import pyplot as plt
 
-mechanical.run_python_script(f"image_dir=ExtAPI.DataModel.AnalysisList[5].WorkingDir")
-result_image_dir_server = mechanical.run_python_script(f"image_dir")
+mechanical.run_python_script("image_dir=ExtAPI.DataModel.AnalysisList[5].WorkingDir")
+result_image_dir_server = mechanical.run_python_script("image_dir")
 print(f"Images are stored on the server at: {result_image_dir_server}")
 
 def get_image_path(image_name):
@@ -148,8 +148,8 @@ if image_path_server != "":
 # Download all the files from the server to the current working directory.
 # Verify the source path for the directory and copy all files from the server to the client.
 
-mechanical.run_python_script(f"solve_dir=ExtAPI.DataModel.AnalysisList[5].WorkingDir")
-result_solve_dir_server = mechanical.run_python_script(f"solve_dir")
+mechanical.run_python_script("solve_dir=ExtAPI.DataModel.AnalysisList[5].WorkingDir")
+result_solve_dir_server = mechanical.run_python_script("solve_dir")
 print(f"All solver files are stored on the server at: {result_solve_dir_server}")
 
 solve_out_path = os.path.join(result_solve_dir_server, "*.*")

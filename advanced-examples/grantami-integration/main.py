@@ -34,7 +34,7 @@ Mechanical Use Case: Inverse-Solving Analysis of a Rotor Fan Blade with Disk
 #  - Run the wbjn script on the server which will run the Mechanical simulation using project.wbjn & python scripts.
 #  - Download the results from the server
 #  - Disconnect the client from the server and shutdown the server
-# 
+#
 # Description:
 #    The NASA Rotor 67 fan bladed disk is a subsystem of a turbo fan compressor set used
 #    in aerospace engine applications. This sector model, representing a challenging industrial
@@ -53,9 +53,9 @@ Mechanical Use Case: Inverse-Solving Analysis of a Rotor Fan Blade with Disk
 import os
 import pathlib
 
-from ansys.workbench.core import launch_workbench
 from ansys.mechanical.core import launch_mechanical
-from ansys.mechanical.core.examples import delete_downloads, download_file
+from ansys.mechanical.core.examples import download_file
+from ansys.workbench.core import launch_workbench
 from matplotlib import image as mpimg
 from matplotlib import pyplot as plt
 
@@ -114,13 +114,13 @@ def getMaterial(name,output):
     parameters_required = exporter.get_parameters_required_for_export([rec])
     if parameters_required != {}:
         print("Parameters required!   :    ", parameters_required)
-        exit()
-    material_card = exporter.run_exporter([rec], parameter_defs=parameters_required)
+        sys.exit()
+    exporter.run_exporter([rec], parameter_defs=parameters_required)
 
     path_to_save = os.path.join(os.path.join(workdir.absolute()) + '/')
     exporter.save(file_path=path_to_save, file_name=name)
     file_extension = exporter.default_file_extension
-    print("Exporter output saved to \"{}{}.{}\"".format(path_to_save, name, file_extension))
+    print(f"Exporter output saved to \"{path_to_save}{name}.{file_extension}\"")
 
 #%%
 # Export the required material in xml file format from Granta MI to import it into Mechanical
@@ -201,9 +201,9 @@ print(mech_output)
 # Download output files from PyMechanical working directory and print contents
 
 # Specify Mechanical directory
-mechanical.run_python_script(f"solve_dir=ExtAPI.DataModel.AnalysisList[0].WorkingDir")
+mechanical.run_python_script("solve_dir=ExtAPI.DataModel.AnalysisList[0].WorkingDir")
 
-result_solve_dir_server = mechanical.run_python_script(f"solve_dir")
+result_solve_dir_server = mechanical.run_python_script("solve_dir")
 print(f"All solver files are stored on the server at: {result_solve_dir_server}")
 
 solve_out_path = os.path.join(result_solve_dir_server, "solve.out")
@@ -223,10 +223,10 @@ os.remove(solve_out_local_path)
 # Download postprocess/output images from PyMechanical working directory and display
 
 #Specify Mechanical directory path
-mechanical.run_python_script(f"image_dir=ExtAPI.DataModel.AnalysisList[0].WorkingDir")
+mechanical.run_python_script("image_dir=ExtAPI.DataModel.AnalysisList[0].WorkingDir")
 
 # Verify the path for image directory.
-result_image_dir_server = mechanical.run_python_script(f"image_dir")
+result_image_dir_server = mechanical.run_python_script("image_dir")
 print(f"Images are stored on the server at: {result_image_dir_server}")
 
 # Download one image file from the server to the current working directory and plot
@@ -258,8 +258,8 @@ if image_path_server != "":
 #%%
 # Download all the files from the server to the client working directory
 
-import shutil
 import glob
+import shutil
 
 destination_dir = current_directory
 # Verify the target path to copy the files.

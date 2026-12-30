@@ -20,6 +20,8 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
+# ruff: noqa
+
 """ .. _ref_example_02_td_006:
 
 Thermal-Stress Analysis of a Cooled Turbine Blade
@@ -42,12 +44,9 @@ Validated maximum Von Mises Stresses for Solid Region,
 Von Mises Stress Along Path of Hole Number 1.
 
 """
+import json
 import os
 import os.path
-import string
-import json
-
-from Ansys.ACT.Automation import Mechanical
 
 # Define python variables
 ExtAPI.Application.ActiveUnitSystem = MechanicalUnitSystem.StandardMKS

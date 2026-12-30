@@ -41,20 +41,14 @@
 
 # Definitions
 
-import os
-import time
-import datetime
-import shutil
-import glob
-import sys
-import clr
-import System
-import math
-import threading
-import logging
 import csv
+import logging
+import os
+import shutil
+import time
 
 from System.IO import File
+
 
 class ProjectSetting:
 	def __init__(self):
@@ -69,11 +63,7 @@ Setting=ProjectSetting()
 
 threads = []
 
-global Setting, stopped, progress
-
 def RefreshReport(step):
-
-	global Setting
 
 	PrjFullName = GetProjectFile()
 	Setting.PrjPath=os.path.dirname(PrjFullName)
@@ -90,48 +80,45 @@ def EmptyReset(step):
 # Subroutines
 
 def Init_Step(ThermCompSetup, StepEndTime, MinTimeStep, MaxTimeStep):
-	global Setting
-	fTempFile = open(os.path.join(Setting.UserDir, "temp.js"),"w")
-	fTempFile.write('''
-		var endTime =''' + str(StepEndTime) + ''';
-		var minSubStep =''' + str(MinTimeStep) + ''';
-		var maxSubStep =''' + str(MaxTimeStep) + ''';
-		ds=DS;
-		wb=WB;
-		var model = DS.Tree.FirstActiveModel;
-		var myenvironments = model.Environments;
-		var myEnvTherm = myenvironments.Item(1);
-		var myAnalysis = myEnvTherm.AnalysisSettings;
-		myAnalysis.EndTime = endTime;
-		myAnalysis.CleanupOptionalANSYSFiles=false;
-		myAnalysis.UseAutoTimeStepping = 1;
-		myAnalysis.TimeStepDefineby = 1;
-		myAnalysis.InitialTimeStep = minSubStep;
-		myAnalysis.MinimumTimeStep = minSubStep;
-		myAnalysis.MaximumTimeStep = maxSubStep;
-		var myExternalGroup = myEnvTherm.ExternalLoadGroups;
-		var myExternalGroupItem = myExternalGroup.Item(1);
-		var myExternalGroupChildren = myExternalGroupItem.Children;
-		var myImportedTemperature = myExternalGroupChildren.Item(1);
-		scriptcode.changeActiveObject(myImportedTemperature.ID);
-		var heatGenObj = DS.Tree.FirstActiveObject;
-		var myAnalysis = myEnvTherm.AnalysisSettings;
-		heatGenObj.SequenceInfoCollAnalysisTimeByIndex(0) = endTime;
-		var commandText=\"\";
-		commandText+=\"thopt,full\\n\";
-		commandText+=\"rescontrol,define,last,last\\n\";
-		commandText+=\"save,file,db\\n\";
-		var command = myEnvTherm.AddCommandEditor();
-		command.Text = commandText;
-		ds.Script.fillTree();
-		''')
-	fTempFile.close()
+	with open(os.path.join(Setting.UserDir, "temp.js"),"w") as fTempFile:
+		fTempFile.write('''
+		    var endTime =''' + str(StepEndTime) + ''';
+		    var minSubStep =''' + str(MinTimeStep) + ''';
+		    var maxSubStep =''' + str(MaxTimeStep) + ''';
+		    ds=DS;
+		    wb=WB;
+		    var model = DS.Tree.FirstActiveModel;
+		    var myenvironments = model.Environments;
+		    var myEnvTherm = myenvironments.Item(1);
+		    var myAnalysis = myEnvTherm.AnalysisSettings;
+		    myAnalysis.EndTime = endTime;
+		    myAnalysis.CleanupOptionalANSYSFiles=false;
+		    myAnalysis.UseAutoTimeStepping = 1;
+		    myAnalysis.TimeStepDefineby = 1;
+		    myAnalysis.InitialTimeStep = minSubStep;
+		    myAnalysis.MinimumTimeStep = minSubStep;
+		    myAnalysis.MaximumTimeStep = maxSubStep;
+		    var myExternalGroup = myEnvTherm.ExternalLoadGroups;
+		    var myExternalGroupItem = myExternalGroup.Item(1);
+		    var myExternalGroupChildren = myExternalGroupItem.Children;
+		    var myImportedTemperature = myExternalGroupChildren.Item(1);
+		    scriptcode.changeActiveObject(myImportedTemperature.ID);
+		    var heatGenObj = DS.Tree.FirstActiveObject;
+		    var myAnalysis = myEnvTherm.AnalysisSettings;
+		    heatGenObj.SequenceInfoCollAnalysisTimeByIndex(0) = endTime;
+		    var commandText=\"\";
+		    commandText+=\"thopt,full\\n\";
+		    commandText+=\"rescontrol,define,last,last\\n\";
+		    commandText+=\"save,file,db\\n\";
+		    var command = myEnvTherm.AddCommandEditor();
+		    command.Text = commandText;
+		    ds.Script.fillTree();
+		    ''')
 	s2 = os.path.join(Setting.UserDir, "temp.js").replace("\\","\\\\")
 	ThermCompSetup.SendCommand(Command="WB.AppletList.Applet(\"DSApplet\").App.Script.doToolsRunMacro(\""+s2+"\")")
 
 def ChangeStep(ThermCompSetup, StepEndTime, MinTimeStep, MaxTimeStep, counter,Nsubsteps):
-	global Setting
-	fTempFile = open(os.path.join(Setting.UserDir, "temp.js"),"w")
+    with open(os.path.join(Setting.UserDir, "temp.js"),"w") as fTempFile:
 	fTempFile.write('''
 		ds=DS;
 		wb=WB;
@@ -188,13 +175,11 @@ def ChangeStep(ThermCompSetup, StepEndTime, MinTimeStep, MaxTimeStep, counter,Ns
 		command.Text = commandText;
 		ds.Script.fillTree();
 		''')
-	fTempFile.close()
-	s2 = os.path.join(Setting.UserDir, "temp.js").replace("\\","\\\\")
-	ThermCompSetup.SendCommand(Command="WB.AppletList.Applet(\"DSApplet\").App.Script.doToolsRunMacro(\""+s2+"\")")
+    s2 = os.path.join(Setting.UserDir, "temp.js").replace("\\","\\\\")
+    ThermCompSetup.SendCommand(Command="WB.AppletList.Applet(\"DSApplet\").App.Script.doToolsRunMacro(\""+s2+"\")")
 
 def Remove_APDL_Command(ThermCompSetup):
-	global Setting
-	fTempFile = open(os.path.join(Setting.UserDir, "temp.js"),"w")
+    with open(os.path.join(Setting.UserDir, "temp.js"),"w") as fTempFile:
 	fTempFile.write('''
 		var EnvironmentObj = DS.Tree.FirstActiveBranch.Environment;
 		var commandObjs = EnvironmentObj.CommandEditors
@@ -207,12 +192,10 @@ def Remove_APDL_Command(ThermCompSetup):
 		    {\n
 		    }\n
 		''')
-	fTempFile.close()
-	s2 = os.path.join(Setting.UserDir, "temp.js").replace("\\","\\\\")
-	ThermCompSetup.SendCommand(Command="WB.AppletList.Applet(\"DSApplet\").App.Script.doToolsRunMacro(\""+s2+"\")")
+    s2 = os.path.join(Setting.UserDir, "temp.js").replace("\\","\\\\")
+    ThermCompSetup.SendCommand(Command="WB.AppletList.Applet(\"DSApplet\").App.Script.doToolsRunMacro(\""+s2+"\")")
 
 def CopyFiles(counter):
-	global Setting
 	string = str(counter).zfill(3)
 	string_prev = str(counter-1).zfill(3)
 	if File.Exists(Setting.UserDir+'\\file.rdb'):
@@ -230,7 +213,6 @@ def CopyFiles(counter):
 	shutil.copyfile(Setting.ThermSystemDir+'\\file.r'+string, Setting.UserDir+'\\file.r'+string)
 
 def ClearUserDir(counter):
-	global Setting
 	string_prev = str(counter-1).zfill(3)
 	if File.Exists(Setting.UserDir+'\\file.rdb'):
 		os.remove(Setting.UserDir+'\\file.rdb')
@@ -252,7 +234,8 @@ mxwl_design_var_name = 'I_pulse'
 # read the CSV file path # write a wbjn file to read the csv file path
 work_dir = GetServerWorkingDirectory()
 csv_file = os.path.join(work_dir, "10_1000_Pulse_Short.csv")
-input_values = csv.reader(open(csv_file))
+with open(csv_file) as f:
+    input_values = csv.reader(f)
 
 pulse_list_row = []
 for row in input_values:
@@ -401,24 +384,21 @@ while counter < nSteps:
 
     time.sleep(2)
     MechSetup.Update(AllDependencies=True)
-    fdsdat = open(Setting.ThermSystemDir+'\\ds.dat',"r")
-    fLoss = open(Setting.ThermSystemDir+'\\loss.dat',"w")
+    with open(Setting.ThermSystemDir+'\\ds.dat',"r") as fdsdat:
+    with open(Setting.ThermSystemDir+'\\loss.dat',"w") as fLoss:
+        copy = False
+        for line in fdsdat:
+            if line.find('bfeblock') != -1:
+                fLoss.write(line)
+                copy = True
+                continue
+            elif line.find('bfe,') != -1:
+                fLoss.write(line)
+                copy = False
+                continue
+            elif copy:
+                fLoss.write(line)
 
-    copy = False
-    for line in fdsdat:
-        if line.find('bfeblock') != -1:
-            fLoss.write(line)
-            copy = True
-            continue
-        elif line.find('bfe,') != -1:
-            fLoss.write(line)
-            copy = False
-            continue
-        elif copy:
-            fLoss.write(line)
-
-    fdsdat.close()
-    fLoss.close()
     logging.info("Step n." + " " + str(step_n) + " " + "- Thermal solution start")
     time.sleep(2)
     MechSolution.Update(AllDependencies=True)

@@ -33,8 +33,8 @@ It includes steps for uploading files, executing scripts, downloading results, a
 import os
 import pathlib
 
-from ansys.workbench.core import launch_workbench
 from ansys.mechanical.core import connect_to_mechanical
+from ansys.workbench.core import launch_workbench
 
 #%%
 # Launch the Workbench service on the local machine using specific options.
@@ -88,8 +88,8 @@ print(mech_output)
 # Specify the Mechanical directory for the Modal Campbell Analysis and fetch the working directory path.
 # Download the solver output file (`solve.out`) from the server to the client's current working directory and print its contents.
 
-mechanical.run_python_script(f"solve_dir=ExtAPI.DataModel.AnalysisList[2].WorkingDir")
-result_solve_dir_server = mechanical.run_python_script(f"solve_dir")
+mechanical.run_python_script("solve_dir=ExtAPI.DataModel.AnalysisList[2].WorkingDir")
+result_solve_dir_server = mechanical.run_python_script("solve_dir")
 print(f"All solver files are stored on the server at: {result_solve_dir_server}")
 
 solve_out_path = os.path.join(result_solve_dir_server, "solve.out")
@@ -116,8 +116,8 @@ else:
 from matplotlib import image as mpimg
 from matplotlib import pyplot as plt
 
-mechanical.run_python_script(f"image_dir=ExtAPI.DataModel.AnalysisList[2].WorkingDir")
-result_image_dir_server = mechanical.run_python_script(f"image_dir")
+mechanical.run_python_script("image_dir=ExtAPI.DataModel.AnalysisList[2].WorkingDir")
+result_image_dir_server = mechanical.run_python_script("image_dir")
 print(f"Images are stored on the server at: {result_image_dir_server}")
 
 def get_image_path(image_name):
@@ -135,23 +135,23 @@ image_name = "tot_deform_2D.png"
 image_path_server = get_image_path(image_name)
 
 #%%
-# disable image export or it will fail on github build agent due to graphics context
+# download image
 
-if False and image_path_server != "":
+if image_path_server != "":
     local_file_path_list = mechanical.download(
         image_path_server, target_dir=current_directory
     )
     image_local_path = local_file_path_list[0]
     print(f"Local image path : {image_local_path}")
 
-    display_image(image_local_path)
+    # display_image(image_local_path) // bypass so it won't fail on github build
 
 #%%
 # Specify the Mechanical directory for the Unbalance Response Analysis and fetch the working directory path.
 # Download the solver output file (`solve.out`) from the server to the client's current working directory and print its contents.
 
-mechanical.run_python_script(f"solve_dir=ExtAPI.DataModel.AnalysisList[3].WorkingDir")
-result_solve_dir_server = mechanical.run_python_script(f"solve_dir")
+mechanical.run_python_script("solve_dir=ExtAPI.DataModel.AnalysisList[3].WorkingDir")
+result_solve_dir_server = mechanical.run_python_script("solve_dir")
 print(f"All solver files are stored on the server at: {result_solve_dir_server}")
 
 solve_out_path = os.path.join(result_solve_dir_server, "solve.out")
@@ -198,8 +198,8 @@ print(mech_output)
 # Specify the Mechanical directory for the Modal Campbell Analysis and fetch the working directory path.
 # Download the solver output file (`solve.out`) from the server to the client's current working directory and print its contents.
 
-mechanical.run_python_script(f"solve_dir=ExtAPI.DataModel.AnalysisList[2].WorkingDir")
-result_solve_dir_server = mechanical.run_python_script(f"solve_dir")
+mechanical.run_python_script("solve_dir=ExtAPI.DataModel.AnalysisList[2].WorkingDir")
+result_solve_dir_server = mechanical.run_python_script("solve_dir")
 print(f"All solver files are stored on the server at: {result_solve_dir_server}")
 
 solve_out_path = os.path.join(result_solve_dir_server, "solve.out")
@@ -222,11 +222,8 @@ else:
 # Specify the Mechanical directory path for the Modal Campbell Analysis and fetch the image directory path.
 # Download an image file (`tot_deform_3D.png`) from the server to the client's current working directory and display it using `matplotlib`.
 
-from matplotlib import image as mpimg
-from matplotlib import pyplot as plt
-
-mechanical.run_python_script(f"image_dir=ExtAPI.DataModel.AnalysisList[2].WorkingDir")
-result_image_dir_server = mechanical.run_python_script(f"image_dir")
+mechanical.run_python_script("image_dir=ExtAPI.DataModel.AnalysisList[2].WorkingDir")
+result_image_dir_server = mechanical.run_python_script("image_dir")
 print(f"Images are stored on the server at: {result_image_dir_server}")
 
 def get_image_path(image_name):
@@ -244,22 +241,22 @@ image_name = "tot_deform_3D.png"
 image_path_server = get_image_path(image_name)
 
 #%%
-# disable image export or it will fail on github build agent due to graphics context
+# download image
 
-if False and image_path_server != "":
+if image_path_server != "":
     local_file_path_list = mechanical.download(
         image_path_server, target_dir=current_directory
     )
     image_local_path = local_file_path_list[0]
     print(f"Local image path : {image_local_path}")
 
-    display_image(image_local_path)
+    # display_image(image_local_path)
 
 # Specify the Mechanical directory for the Unbalance Response Analysis and fetch the working directory path.
 # Download the solver output file (`solve.out`) from the server to the client's current working directory and print its contents.
 
-mechanical.run_python_script(f"solve_dir=ExtAPI.DataModel.AnalysisList[3].WorkingDir")
-result_solve_dir_server = mechanical.run_python_script(f"solve_dir")
+mechanical.run_python_script("solve_dir=ExtAPI.DataModel.AnalysisList[3].WorkingDir")
+result_solve_dir_server = mechanical.run_python_script("solve_dir")
 print(f"All solver files are stored on the server at: {result_solve_dir_server}")
 
 solve_out_path = os.path.join(result_solve_dir_server, "solve.out")
@@ -282,8 +279,8 @@ else:
 # Download all the files from the server to the current working directory for the 3D rotor model.
 # Verify the source path for the directory and copy all files from the server to the client.
 
-import shutil
 import glob
+import shutil
 
 target_dir2 = current_directory
 print(f"Files to be copied from server path at: {target_dir2}")

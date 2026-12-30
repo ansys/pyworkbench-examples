@@ -2,13 +2,9 @@
 
 import os
 import pathlib
-import shutil
-from datetime import datetime
 
-import sphinx
+from datetime import datetime
 from ansys_sphinx_theme import get_version_match
-from sphinx.util import logging
-from sphinx.util.display import status_iterator
 
 # Project information
 project = "pyworkbench-examples"

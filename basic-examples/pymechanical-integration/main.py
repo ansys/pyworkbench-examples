@@ -35,10 +35,10 @@ This example demonstrates how to use PyWorkbench and PyMechanical together to up
 # sphinx_gallery_end_ignore
 import os
 import pathlib
-import pyvista as pv
 
-from ansys.workbench.core import launch_workbench
+import pyvista as pv
 from ansys.mechanical.core import connect_to_mechanical
+from ansys.workbench.core import launch_workbench
 
 #%%
 # Define several directories that will be used during the session.
