@@ -57,9 +57,6 @@ import sys
 from ansys.mechanical.core import launch_mechanical
 from ansys.mechanical.core.examples import download_file
 from ansys.workbench.core import launch_workbench
-from matplotlib import image as mpimg
-from matplotlib import pyplot as plt
-
 
 #%% Utility to display a local image file
 
