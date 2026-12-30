@@ -110,7 +110,7 @@ wb.run_script_file('wb.wbjn', log_level='info')
 #%%
 # Now we set the console log level to `error` instead of `info`, which makes the logging more restrictive.
 # The script is executed again. Although the server script is run with `info` level logging, only those
-log messages with `error` level or above are shown on the console.
+# log messages with `error` level or above are shown on the console.
 
 wb.set_console_log_level('error')
 wb.run_script_file('wb.wbjn', log_level='info')

@@ -61,13 +61,16 @@ from matplotlib import image as mpimg
 from matplotlib import pyplot as plt
 
 
-#%% Utility to display a local image file                                                                          
+#%% Utility to display a local image file
+
 def display_image(local_path):
     from matplotlib import image as mpimg
     from matplotlib import pyplot as plt
-                                                                                                                       image1 = mpimg.imread(local_path)
+
+    image1 = mpimg.imread(local_path)
     plt.figure(figsize=(15, 15))
-    plt.axis("off")                                                                                                    plt.imshow(image1)
+    plt.axis("off")
+    plt.imshow(image1)
     plt.show()
 
 #%%

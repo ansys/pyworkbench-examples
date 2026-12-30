@@ -103,7 +103,7 @@ ExtAPI.Graphics.ExportImage(
 materials = ExtAPI.DataModel.Project.Model.Materials
 materials.RefreshMaterials()
 
-PRT1 = [x for x in ExtAPI.DataModel.Tree.AllObjects if x.Name == "Component2\Rotor11"][
+PRT1 = [x for x in ExtAPI.DataModel.Tree.AllObjects if x.Name == "Component2\\Rotor11"][
     0
 ]
 PRT2 = [x for x in ExtAPI.DataModel.Tree.AllObjects if x.Name == "Component3"][0]

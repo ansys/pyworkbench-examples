@@ -33,7 +33,6 @@ This example demonstrates how to use PyWorkbench and PyMechanical together to up
 # sphinx_gallery_start_ignore
 # sphinx_gallery_thumbnail_path = "_static/thumbnails/pymechanical-integration.png"
 # sphinx_gallery_end_ignore
-import os
 import pathlib
 
 import pyvista as pv

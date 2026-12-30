@@ -35,7 +35,9 @@ import pathlib
 from ansys.mechanical.core import connect_to_mechanical
 from ansys.workbench.core import launch_workbench
 
-#%% Utility to display a local image file                                                                          
+
+#%% Utility to display a local image file
+
 def display_image(local_path):
     from matplotlib import image as mpimg
     from matplotlib import pyplot as plt

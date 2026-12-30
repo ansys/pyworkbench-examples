@@ -55,7 +55,6 @@ def display_image(local_path):
 # The `launch_workbench` function starts a Workbench session with the specified directory.
 
 workdir = pathlib.Path("__file__").parent
-
 assets = workdir / "assets"
 scripts = workdir / "scripts"
 
@@ -73,7 +72,7 @@ wb.upload_file_from_example_repo("axisymmetric-rotor/agdb/rotor_3d_model.agdb")
 # The names of the newly created Mechanical systems are returned.
 
 sys_names = wb.run_script_file(str(assets / "project.wbjn"))
-3d_solid_system = sys_names[0]
+three_d_solid_system = sys_names[0]
 axi_symm_system = sys_names[1]
 
 #%%
@@ -128,7 +127,7 @@ mechanical.exit()
 # Start a PyMechanical server for the 3D rotor model system and create a PyMechanical client session.
 # The project directory is printed to verify the connection.
 
-server_port = wb.start_mechanical_server(system_name=3d_solid_system)
+server_port = wb.start_mechanical_server(system_name=three_d_solid_system)
 mechanical = connect_to_mechanical(ip='localhost', port=server_port)
 
 #%%
