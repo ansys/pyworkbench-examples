@@ -1,36 +1,30 @@
-# encoding: utf-8
-
 # Import the necessary libraries
 import json
 import os
+import shutil
 
 # Script to setup a Workbench project for a Fluent simulation, using Geometry Component, Fluent with Meshing Component
 
-template1 = GetTemplate(TemplateName="Geometry")
-system1 = template1.CreateSystem()
-geometry1 = system1.GetContainer(ComponentName="Geometry")
+geometry_system = GetTemplate(TemplateName="Geometry").CreateSystem()
+geometry1 = geometry_system.GetContainer(ComponentName="Geometry")
 work_dir = GetServerWorkingDirectory()
 cad_model_path = os.path.join(work_dir, "mixing_elbow.scdoc")
 geometry1.SetFile(FilePath=cad_model_path)
-template2 = GetTemplate(TemplateName="FLTG")
-system2 = template2.CreateSystem(
-    Position="Right",
-    RelativeTo=system1)
-geometryComponent1 = system1.GetComponent(Name="Geometry")
-meshComponent1 = system2.GetComponent(Name="Mesh")
+fluent_system = GetTemplate(TemplateName="FLTG").CreateSystem()
+geometryComponent1 = geometry_system.GetComponent(Name="Geometry")
+meshComponent1 = fluent_system.GetComponent(Name="Mesh")
 geometryComponent1.TransferData(TargetComponent=meshComponent1)
-setup1 = system2.GetContainer(ComponentName="Setup")
+setup1 = fluent_system.GetContainer(ComponentName="Setup")
 fluentLauncherSettings1 = setup1.GetFluentLauncherSettings()
 fluentLauncherSettings1.SetEntityProperties(Properties=Set(Precision="Double", EnvPath={}, RunParallel=True, NumberOfProcessorsMeshing=4, NumberOfProcessors=4))
+
+# Meshing Workflow
 tGridData1 = GetDataEntity("/Mesh/TGridData:TGridData")
 tGridData1.SetEntityProperties(Properties=Set(RunParallel=True, NumberOfProcs=4))
-mesh1 = system2.GetContainer(ComponentName="Mesh")
+mesh1 = fluent_system.GetContainer(ComponentName="Mesh")
 Fluent.Edit(Container=mesh1)
 setup1.SendCommand(Command='(cx-gui-do cx-activate-tab-index "NavigationPane*Frame1(TreeTab)" 0)(cx-gui-do cx-activate-tab-index "NavigationPane*Frame1(TreeTab)" 1)')
 meshComponent1.Refresh()
-
-# Meshing Workflow
-setup1.SendCommand(Command='/file/set-tui-version "24.1"(cx-gui-do cx-activate-tab-index "NavigationPane*Frame1(TreeTab)" 0)(cx-gui-do cx-activate-item "Key Behavioral Changes*PanelButtons*PushButton1(OK)")')
 setup1.SendCommand(Command='(%py-exec "preferences.General.StartupMessages.KeyBehavioralChangesMessage.set_state(True)")')
 setup1.SendCommand(Command="(%py-exec \"meshing.GlobalSettings.LengthUnit.set_state(r'm')\")")
 setup1.SendCommand(Command="(%py-exec \"meshing.GlobalSettings.AreaUnit.set_state(r'm^2')\")")
@@ -50,22 +44,27 @@ setup1.SendCommand(Command="(%py-exec \"workflow.TaskObject['Generate the Volume
 setup1.SendCommand(Command='(cx-gui-do cx-activate-item "MenuBar*FileMenu*Close Fluent")')
 
 # Fluent Setup
-setup2 = system2.GetContainer(ComponentName="Setup")
+setup2 = fluent_system.GetContainer(ComponentName="Setup")
 fluentLauncherSettings2 = setup2.GetFluentLauncherSettings()
 fluentLauncherSettings2.SetEntityProperties(Properties=Set(Precision="Double", EnvPath={}, RunParallel=True, NumberOfProcessors=4))
 setup2.Edit(Interactive=True)
+setup2.SendCommand(Command='/file/set-tui-version "24.1"(cx-gui-do cx-activate-tab-index "NavigationPane*Frame1(TreeTab)" 0)(cx-gui-do cx-activate-item "Key Behavioral Changes*PanelButtons*PushButton1(OK)")')
 setupScript = os.path.join(work_dir, "setup.jou")
 setup2.SendCommand(Command='/file read-jou "'+setupScript+'" , ')
 setup2.SendCommand(Command="/exit")
 fluentLauncherSettings2.SetEntityProperties(Properties=Set(EnvPath={}))
 
 # Fluent Solution
-setup3 = system2.GetContainer(ComponentName="Solution")
+setup3 = fluent_system.GetContainer(ComponentName="Solution")
 fluentLauncherSettings2 = setup2.GetFluentLauncherSettings()
 fluentLauncherSettings2.SetEntityProperties(Properties=Set(Precision="Double", EnvPath={}, RunParallel=True, NumberOfProcessors=4))
 setup3.Edit(Interactive=True)
-
+setup3.SendCommand(Command='/file/set-tui-version "24.1"(cx-gui-do cx-activate-tab-index "NavigationPane*Frame1(TreeTab)" 0)(cx-gui-do cx-activate-item "Key Behavioral Changes*PanelButtons*PushButton1(OK)")')
 solveScript = os.path.join(work_dir, "solve.jou")
 setup3.SendCommand(Command='/file read-jou "'+solveScript+'" , ')
 setup3.SendCommand(Command="/exit")
 fluentLauncherSettings2.SetEntityProperties(Properties=Set(EnvPath={}))
+
+# Copy Fluent saved image to Workbench server working directory so it can be downloaded
+pic_path = os.path.join(os.path.dirname(GetFilesForContainer(setup3)[0].Location), "temperature_contour.jpeg")
+shutil.copy(pic_path, GetServerWorkingDirectory())

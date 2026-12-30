@@ -37,6 +37,13 @@ Additionally, you can build the documentation locally by following the steps:
    tox``
 2. Build the documentation by running ``tox -e doc-html``
 
+Alternatively, you can also build the documentation locally by using `uv`_:
+
+1. Install `uv`_ in your local environment
+2. Create virtual Python environment by running ``uv venv .venv``
+3. Install required packages by running ``uv pip install -r requirements/requirements_doc.txt``
+4. Build documentation by running ``uv run python -m sphinx doc/source "doc/_build/html" --color -v -b html``
+
 Troubleshooting
 ===============
 
@@ -64,9 +71,11 @@ You can find the full text of the license in the `LICENSE <LICENSE>`_ file.
 
 .. _Tox: https://tox.wiki/en/stable/
 
+.. _uv: https://docs.astral.sh/uv/
+
 .. _PyWorkbench: https://github.com/ansys/pyworkbench
 
 .. _official examples: https://examples.workbench.docs.pyansys.com
-.. _Basic examples: https://examples.workbench.docs.pyansys.com/version/dev/basic-examples/index.html
-.. _Advanced examples: https://examples.workbench.docs.pyansys.com/version/dev/advanced-examples/index.html
+.. _Basic examples: https://examples.workbench.docs.pyansys.com/version/stable/basic-examples/index.html
+.. _Advanced examples: https://examples.workbench.docs.pyansys.com/version/stable/advanced-examples/index.html
 .. _PyWorkbench documentation: https://workbench.docs.pyansys.com

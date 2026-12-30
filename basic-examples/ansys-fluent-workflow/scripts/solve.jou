@@ -9,7 +9,7 @@
 /solve/iterate 150
 /display/set-win 1
 /display/set/picture/driver jpeg
-/display/save-pic residual.jpeg q
+/display/save-picture residual.jpeg q
 /display/objects/ create contour temperature_contour field temperature surfaces-list symmetry-xyplane () q
 /display/objects/display temperature_contour q
-/display/save-pic temperature_contour.jpeg q
+/display/save-picture temperature_contour.jpeg q

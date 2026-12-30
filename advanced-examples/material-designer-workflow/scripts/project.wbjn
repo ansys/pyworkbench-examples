@@ -1,0 +1,5 @@
+import os
+
+work_dir = GetServerWorkingDirectory()
+project_archive = os.path.join(work_dir, "MatDesigner.wbpz")
+Unarchive(ArchivePath=project_archive, Overwrite=True)

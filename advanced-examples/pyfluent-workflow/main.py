@@ -47,6 +47,7 @@ designing the junction properly.
 # sphinx_gallery_start_ignore
 # sphinx_gallery_thumbnail_path = "_static/thumbnails/pyfluent-workflow.png"
 # sphinx_gallery_end_ignore
+import os
 import pathlib
 
 import ansys.fluent.core as pyfluent
@@ -60,24 +61,28 @@ workdir = pathlib.Path("__file__").parent
 wb = launch_workbench(client_workdir=str(workdir.absolute()), show_gui=False, use_insecure_connection=True)
 
 #%%
-# Download the input file from example data and upload to server directory.
+# Download the input file from Fluent example database and upload it to PyWorkbench server.
 
 import_filename = examples.download_file("mixing_elbow.msh.h5", "pyfluent/mixing_elbow")
 wb.upload_file(import_filename)
 
 #%%
-# Generate a "FLUENT" System using Workbench Scripting API and record the system name
-
-log_path = "wblog.txt"
-wb.set_log_file(log_path)
-sys_name = wb.run_script_string("""import json
-system1 = GetTemplate(TemplateName="FLUENT").CreateSystem()
-wb_script_result = json.dumps(system1.Name)""",
-     log_level="info")
+# Find the full path to the uploaded file on the PyWorkbench server, so that later we can
+# tell PyFluent server (which runs on the same machine as PyWorkbench server) where to load it
+wb_server_dir = wb.run_script_string("""import json
+dir = GetServerWorkingDirectory()
+wb_script_result = json.dumps(dir)""")
+uploaded_file = os.path.join(wb_server_dir, os.path.basename(import_filename))
 
 #%%
-# Launch Fluent using the recorded system name & Connect to Fluent
-# Launch Fluent as server with PyWorkbench API and and connect to Pyfluent session
+# Generate a "FLUENT" System using Workbench Scripting API and record the system name
+
+sys_name = wb.run_script_string("""import json
+system1 = GetTemplate(TemplateName="FLUENT").CreateSystem()
+wb_script_result = json.dumps(system1.Name)""")
+
+#%%
+# Launch PyFluent using the recorded system name and connect to it
 
 server_info_file = wb.start_fluent_server(system_name=sys_name)
 fluent_session = pyfluent.connect_to_fluent(server_info_file_name=server_info_file)
@@ -90,7 +95,7 @@ fluent_session = pyfluent.connect_to_fluent(server_info_file_name=server_info_fi
 # in the mesh are reported. Ensure that the minimum volume is not negative because
 # Fluent cannot begin a calculation when this is the case.
 
-fluent_session.file.read_mesh(file_name=import_filename)
+fluent_session.file.read_mesh(file_name=uploaded_file)
 fluent_session.mesh.check()
 
 #%%
@@ -100,23 +105,23 @@ fluent_session.mesh.check()
 # in this example. If you want working units for length to be other than inches
 # (for example, millimeters), make the appropriate change.
 
-fluent_session.tui.define.units("length", "in")
+fluent_session.settings.setup.general.units_settings.new_unit(quantity = 'length', units_name = 'in', scale_factor = 1., offset = 0.)
 
 #%%
 # Enable heat transfer by activating the energy equation.
 
-fluent_session.setup.models.energy.enabled = True
+fluent_session.settings.setup.models.energy.enabled.set_state(True)
 
 #%%
 # Create a material named ``"water-liquid"``.
 
-fluent_session.setup.materials.database.copy_by_name(type="fluid", name="water-liquid")
+fluent_session.settings.setup.materials.database.copy_by_name(type="fluid", name="water-liquid")
 
 #%%
 # Set up the cell zone conditions for the fluid zone (``elbow-fluid``). Set ``material``
 # to ``"water-liquid"``.
 
-fluent_session.setup.cell_zone_conditions.fluid['elbow-fluid'].general.material = "water-liquid"
+fluent_session.settings.setup.cell_zone_conditions.fluid['elbow-fluid'].general.material.set_state("water-liquid")
 
 #%%
 # Set up the boundary conditions for the inlets, outlet, and walls for CFD
@@ -129,13 +134,12 @@ fluent_session.setup.cell_zone_conditions.fluid['elbow-fluid'].general.material 
 # - Hydraulic Diameter: 4 [inch]
 # - Temperature: 293.15 [K]
 
-cold_inlet = fluent_session.setup.boundary_conditions.velocity_inlet["cold-inlet"]
-cold_inlet.get_state()
-cold_inlet.momentum.velocity.value = 0.4
-cold_inlet.turbulence.turbulent_specification = "Intensity and Hydraulic Diameter"
-cold_inlet.turbulence.turbulent_intensity = 0.05
-cold_inlet.turbulence.hydraulic_diameter = "4 [in]"
-cold_inlet.thermal.t.value = 293.15
+cold_inlet = fluent_session.settings.setup.boundary_conditions.velocity_inlet["cold-inlet"]
+cold_inlet.momentum.velocity_magnitude.value.set_state(0.4)
+cold_inlet.turbulence.turbulence_specification.set_state("Intensity and Hydraulic Diameter")
+cold_inlet.turbulence.turbulent_intensity.set_state(0.05)
+cold_inlet.turbulence.hydraulic_diameter.set_state("4 [in]")
+cold_inlet.thermal.temperature.value.set_state(293.15)
 
 #%%
 # - hot inlet (hot-inlet), Setting: Value:
@@ -146,21 +150,19 @@ cold_inlet.thermal.t.value = 293.15
 # - Hydraulic Diameter: 1 [inch]
 # - Temperature: 313.15 [K]
 
-hot_inlet = fluent_session.setup.boundary_conditions.velocity_inlet["hot-inlet"]
-hot_inlet.momentum.velocity.value = 1.2
-hot_inlet.turbulence.turbulent_specification = "Intensity and Hydraulic Diameter"
-hot_inlet.turbulence.turbulent_intensity = 0.05
-hot_inlet.turbulence.hydraulic_diameter = "1 [in]"
-hot_inlet.thermal.t.value = 313.15
+hot_inlet = fluent_session.settings.setup.boundary_conditions.velocity_inlet["hot-inlet"]
+hot_inlet.momentum.velocity_magnitude.value.set_state(1.2)
+hot_inlet.turbulence.turbulence_specification.set_state("Intensity and Hydraulic Diameter")
+hot_inlet.turbulence.turbulent_intensity.set_state(0.05)
+hot_inlet.turbulence.hydraulic_diameter.set_state("1 [in]")
+hot_inlet.thermal.temperature.value.set_state(313.15)
 
 #%%
 # - pressure outlet (outlet), Setting: Value:
 # - Backflow Turbulent Intensity: 5 [%]
 # - Backflow Turbulent Viscosity Ratio: 4
 
-fluent_session.setup.boundary_conditions.pressure_outlet[
-    "outlet"
-].turbulence.backflow_turbulent_viscosity_ratio = 4
+fluent_session.settings.setup.boundary_conditions.pressure_outlet["outlet"].turbulence.backflow_turbulent_viscosity_ratio.set_state(4)
 
 #%%
 # Initialize flow field
@@ -168,10 +170,10 @@ fluent_session.setup.boundary_conditions.pressure_outlet[
 fluent_session.solution.initialization.hybrid_initialize()
 
 #%%
-# Solve for 150 iterations
-# Setting iteration count to 150 to solve the model.
+# Solve for 100 iterations
+# Setting iteration count to 100 to solve the model.
 
-fluent_session.solution.run_calculation.iter_count = 100
+fluent_session.settings.solution.run_calculation.parameters.iter_count.set_state(100)
 
 #%%
 # Update Solution using Workbench Journal Commands
@@ -187,24 +189,24 @@ wb.run_script_string(script_string)
 # Configure graphics picture export
 # Since Fluent is being run without the GUI, you must to export plots as picture files. Edit the picture settings to use a custom resolution so that the images are large enough.
 
-graphics = fluent_session.results.graphics
+graphics = fluent_session.settings.results.graphics
 if graphics.picture.use_window_resolution.is_active():
-    graphics.picture.use_window_resolution = False
-graphics.picture.x_resolution = 1920
-graphics.picture.y_resolution = 1440
+    graphics.picture.use_window_resolution.set_state(False)
+graphics.picture.x_resolution.set_state(1920)
+graphics.picture.y_resolution.set_state(1440)
 
 #%%
 # Create and display velocity vectors on the ``symmetry-xyplane`` plane. Then, export the image for inspection.
 
 graphics.vector["velocity_vector_symmetry"] = {}
-velocity_symmetry = fluent_session.results.graphics.vector["velocity_vector_symmetry"]
+velocity_symmetry = fluent_session.settings.results.graphics.vector["velocity_vector_symmetry"]
 velocity_symmetry.print_state()
-velocity_symmetry.field = "velocity-magnitude"
-velocity_symmetry.surfaces_list = [
+velocity_symmetry.field.set_state("velocity-magnitude")
+velocity_symmetry.surfaces_list.set_state([
     "symmetry-xyplane",
-]
-velocity_symmetry.scale.scale_f = 4
-velocity_symmetry.style = "arrow"
+])
+velocity_symmetry.scale.scale_f.set_state(4)
+velocity_symmetry.style.set_state("arrow")
 velocity_symmetry.display()
 
 graphics.views.restore_view(view_name="front")
@@ -214,16 +216,16 @@ graphics.picture.save_picture(file_name="velocity_vector_symmetry.png")
 #%%
 # Compute the mass flow rate.
 
-fluent_session.solution.report_definitions.flux["mass_flow_rate"] = {}
+fluent_session.settings.solution.report_definitions.flux["mass_flow_rate"] = {}
 
-mass_flow_rate = fluent_session.solution.report_definitions.flux["mass_flow_rate"]
-mass_flow_rate.boundaries = [
+mass_flow_rate = fluent_session.settings.solution.report_definitions.flux["mass_flow_rate"]
+mass_flow_rate.boundaries.set_state([
     "cold-inlet",
     "hot-inlet",
     "outlet",
-]
+])
 mass_flow_rate.print_state()
-fluent_session.solution.report_definitions.compute(report_defs=["mass_flow_rate"])
+fluent_session.settings.solution.report_definitions.compute(report_defs=["mass_flow_rate"])
 
 #%%
 # Exit Fluent Session
@@ -231,9 +233,20 @@ fluent_session.solution.report_definitions.compute(report_defs=["mass_flow_rate"
 wb.stop_fluent_server(system_name=sys_name)
 
 #%%
-# Save and download the project archive
+# Copy exported Fluent image to PyWorkbench server working directory
+# so that we can download it to the client side using PyWorkbench API;
+# Alternatively, the image can be downloaded using PyFluent directly.
 
-wb.download_project_archive(archive_name='mixing_elbow')
+script = """import os, shutil, json
+fs = GetFilesForContainer(GetSystem("FLU").GetContainer(ComponentName="Setup"))
+image = os.path.join(os.path.dirname(fs[-1].Location), "velocity_vector_symmetry.png")
+image_exists = os.path.exists(image)
+if image_exists:
+    shutil.copy(image, GetServerWorkingDirectory())
+wb_script_result = json.dumps(image_exists)"""
+has_image = wb.run_script_string(script)
+if has_image:
+    wb.download_file("velocity_vector_symmetry.png")
 
 #%%
 # Exit Workbench Session.
