@@ -36,6 +36,19 @@ import pathlib
 from ansys.mechanical.core import connect_to_mechanical
 from ansys.workbench.core import launch_workbench
 
+
+#%% Utility to display a local image file
+
+def display_image(local_path):
+    from matplotlib import image as mpimg
+    from matplotlib import pyplot as plt
+
+    image1 = mpimg.imread(local_path)
+    plt.figure(figsize=(15, 15))
+    plt.axis("off")
+    plt.imshow(image1)
+    plt.show()
+
 #%%
 # Launch the Workbench service on the local machine using specific options.
 # Define the working directory and subdirectories for assets, scripts, and geometry databases (agdb).
@@ -47,7 +60,6 @@ assets = workdir / "assets"
 scripts = workdir / "scripts"
 
 wb = launch_workbench(client_workdir=str(workdir.absolute()), use_insecure_connection=True)
-current_directory = os.getcwd()
 
 #%%
 # Upload the project files to the server using the `upload_file_from_example_repo` method.
@@ -58,234 +70,114 @@ wb.upload_file_from_example_repo("axisymmetric-rotor/agdb/rotor_3d_model.agdb")
 
 #%%
 # Execute a Workbench script (`project.wbjn`) to define the project and load the geometry.
-# The log file is set to `wb_log_file.log` and the name of the system created is stored in `sys_name` and printed.
+# The names of the newly created Mechanical systems are returned.
 
-log_file = 'wblog.txt'
-wb.set_log_file(log_file)
-sys_name = wb.run_script_file(str(assets / "project.wbjn"), log_level='info')
-print(sys_name)
+sys_names = wb.run_script_file(str(assets / "project.wbjn"))
+3d_solid_system = sys_names[0]
+axi_symm_system = sys_names[1]
 
 #%%
-# Start a PyMechanical server for the system and create a PyMechanical client session to solve the 2D general axisymmetric rotor model.
-# The project directory is printed to verify the connection.
+# Start a PyMechanical server for the Axi-symm system and create a PyMechanical client session to solve the 2D general axisymmetric rotor model.
 
-server_port = wb.start_mechanical_server(system_name=sys_name[1])
-
+server_port = wb.start_mechanical_server(system_name=axi_symm_system)
 mechanical = connect_to_mechanical(ip='localhost', port=server_port)
 
-print(mechanical.project_directory)
-
 #%%
-# Read and execute the script `axisymmetric_rotor.py` via the PyMechanical client to mesh and solve the 2D general axisymmetric rotor model.
+# Execute the script `axisymmetric_rotor.py` via the PyMechanical client to mesh and solve the 2D general axisymmetric rotor model.
 # The output of the script is printed.
 
-with open(scripts / "axisymmetric_rotor.py") as sf:
-    mech_script = sf.read()
-mech_output = mechanical.run_python_script(mech_script)
+mech_output = mechanical.run_python_script_from_file(str(scripts / "axisymmetric_rotor.py"))
 print(mech_output)
 
 #%%
-# Specify the Mechanical directory for the Modal Campbell Analysis and fetch the working directory path.
-# Download the solver output file (`solve.out`) from the server to the client's current working directory and print its contents.
+# Download the Mechanical solver output file for the Modal Campbell Analysis and print its content.
 
-mechanical.run_python_script("solve_dir=ExtAPI.DataModel.AnalysisList[2].WorkingDir")
-result_solve_dir_server = mechanical.run_python_script("solve_dir")
-print(f"All solver files are stored on the server at: {result_solve_dir_server}")
-
-solve_out_path = os.path.join(result_solve_dir_server, "solve.out")
-
-def write_file_contents_to_console(path):
-    """Write file contents to console."""
-    with open(path, "rt") as file:
-        for line in file:
-            print(line, end="")
-
-current_directory = os.getcwd()
-if os.path.exists(solve_out_path):
-    mechanical.download(solve_out_path, target_dir=current_directory)
-    solve_out_local_path = os.path.join(current_directory, "solve.out")
-    write_file_contents_to_console(solve_out_local_path)
-    os.remove(solve_out_local_path)
-else:
-    print(f"error: solver output file {solve_out_path} was not generated.")
+mechanical_solver_dir = mechanical.run_python_script("ExtAPI.DataModel.AnalysisList[2].WorkingDir")
+mechanical_solver_output = os.path.join(mechanical_solver_dir, "solve.out")
+mechanical.download(mechanical_solver_output, target_dir=str(workdir))
+with open(str(workdir / "solve.out"), "r") as f:
+    print(f.read())
+os.remove(str(workdir / "solve.out"))
 
 #%%
-# Specify the Mechanical directory path for the Modal Campbell Analysis and fetch the image directory path.
-# Download an image file (`tot_deform_2D.png`) from the server to the client's current working directory and display it using `matplotlib`.
+# Download solver image file (`tot_deform_2D.png`) and display it using `matplotlib`.
 
-from matplotlib import image as mpimg
-from matplotlib import pyplot as plt
-
-mechanical.run_python_script("image_dir=ExtAPI.DataModel.AnalysisList[2].WorkingDir")
-result_image_dir_server = mechanical.run_python_script("image_dir")
-print(f"Images are stored on the server at: {result_image_dir_server}")
-
-def get_image_path(image_name):
-    return os.path.join(result_image_dir_server, image_name)
-
-def display_image(path):
-    print(f"Printing {path} using matplotlib")
-    image1 = mpimg.imread(path)
-    plt.figure(figsize=(15, 15))
-    plt.axis("off")
-    plt.imshow(image1)
-    plt.show()
-
-image_name = "tot_deform_2D.png"
-image_path_server = get_image_path(image_name)
+mechanical_solver_output = os.path.join(mechanical_solver_dir, "tot_deform_2D.png")
+if os.path.exists(mechanical_solver_output):
+    mechanical.download(mechanical_solver_output, target_dir=str(workdir))
+    # display_image(str(workdir / "tot_deform_2D.png"))    # bypass so it won't fail on github build
+    os.remove(str(workdir / "tot_deform_2D.png"))
 
 #%%
-# download image
+# Download the Mechanical solver output file for the Unbalance Response Analysis and print its content.
 
-if image_path_server != "":
-    local_file_path_list = mechanical.download(
-        image_path_server, target_dir=current_directory
-    )
-    image_local_path = local_file_path_list[0]
-    print(f"Local image path : {image_local_path}")
-
-    # display_image(image_local_path) // bypass so it won't fail on github build
+mechanical_solver_dir = mechanical.run_python_script("ExtAPI.DataModel.AnalysisList[3].WorkingDir")
+mechanical_solver_output = os.path.join(mechanical_solver_dir, "solve.out")
+mechanical.download(mechanical_solver_output, target_dir=str(workdir))
+with open(str(workdir / "solve.out"), "r") as f:
+    print(f.read())
+os.remove(str(workdir / "solve.out"))
 
 #%%
-# Specify the Mechanical directory for the Unbalance Response Analysis and fetch the working directory path.
-# Download the solver output file (`solve.out`) from the server to the client's current working directory and print its contents.
+# Shutdown the Mechanical server; Save, archive and download the Workbench project.
 
-mechanical.run_python_script("solve_dir=ExtAPI.DataModel.AnalysisList[3].WorkingDir")
-result_solve_dir_server = mechanical.run_python_script("solve_dir")
-print(f"All solver files are stored on the server at: {result_solve_dir_server}")
-
-solve_out_path = os.path.join(result_solve_dir_server, "solve.out")
-
-def write_file_contents_to_console(path):
-    """Write file contents to console."""
-    with open(path, "rt") as file:
-        for line in file:
-            print(line, end="")
-
-if os.path.exists(solve_out_path):
-    mechanical.download(solve_out_path, target_dir=current_directory)
-    solve_out_local_path = os.path.join(current_directory, "solve.out")
-    write_file_contents_to_console(solve_out_local_path)
-    os.remove(solve_out_local_path)
-else:
-    print(f"error: solver output file {solve_out_path} was not generated.")
-
-#%%
-# You can save, archive and download the project using `download_project_archive()` method.
-
-#wb.download_project_archive("test_name", show_progress=True)
+mechanical.exit()
+# wb.download_project_archive("test_name", show_progress=True)    # comment it out for performance
 
 #%%
 # Start a PyMechanical server for the 3D rotor model system and create a PyMechanical client session.
 # The project directory is printed to verify the connection.
 
-server_port = wb.start_mechanical_server(system_name=sys_name[0])
-
+server_port = wb.start_mechanical_server(system_name=3d_solid_system)
 mechanical = connect_to_mechanical(ip='localhost', port=server_port)
-
-print(mechanical.project_directory)
 
 #%%
 # Read and execute the script `rotor_3d.py` via the PyMechanical client to mesh and solve the 3D rotor model.
 # The output of the script is printed.
 
-with open(scripts / "rotor_3d.py") as sf:
-    mech_script = sf.read()
-mech_output = mechanical.run_python_script(mech_script)
+mech_output = mechanical.run_python_script_from_file(str(scripts / "rotor_3d.py"))
 print(mech_output)
 
 #%%
-# Specify the Mechanical directory for the Modal Campbell Analysis and fetch the working directory path.
-# Download the solver output file (`solve.out`) from the server to the client's current working directory and print its contents.
+# Download the Mechanical solver output file for the Modal Campbell Analysis and print its content.
 
-mechanical.run_python_script("solve_dir=ExtAPI.DataModel.AnalysisList[2].WorkingDir")
-result_solve_dir_server = mechanical.run_python_script("solve_dir")
-print(f"All solver files are stored on the server at: {result_solve_dir_server}")
-
-solve_out_path = os.path.join(result_solve_dir_server, "solve.out")
-
-def write_file_contents_to_console(path):
-    """Write file contents to console."""
-    with open(path, "rt") as file:
-        for line in file:
-            print(line, end="")
-
-if os.path.exists(solve_out_path):
-    mechanical.download(solve_out_path, target_dir=current_directory)
-    solve_out_local_path = os.path.join(current_directory, "solve.out")
-    write_file_contents_to_console(solve_out_local_path)
-    os.remove(solve_out_local_path)
-else:
-    print(f"error: solver output file {solve_out_path} was not generated.")
+mechanical_solver_dir = mechanical.run_python_script("ExtAPI.DataModel.AnalysisList[2].WorkingDir")
+mechanical_solver_output = os.path.join(mechanical_solver_dir, "solve.out")
+mechanical.download(mechanical_solver_output, target_dir=str(workdir))
+with open(str(workdir / "solve.out"), "r") as f:
+    print(f.read())
+os.remove(str(workdir / "solve.out"))
 
 #%%
-# Specify the Mechanical directory path for the Modal Campbell Analysis and fetch the image directory path.
-# Download an image file (`tot_deform_3D.png`) from the server to the client's current working directory and display it using `matplotlib`.
+# Download solver image file (`tot_deform_3D.png`) and display it using `matplotlib`.
 
-mechanical.run_python_script("image_dir=ExtAPI.DataModel.AnalysisList[2].WorkingDir")
-result_image_dir_server = mechanical.run_python_script("image_dir")
-print(f"Images are stored on the server at: {result_image_dir_server}")
-
-def get_image_path(image_name):
-    return os.path.join(result_image_dir_server, image_name)
-
-image_name = "tot_deform_3D.png"
-image_path_server = get_image_path(image_name)
+mechanical_solver_output = os.path.join(mechanical_solver_dir, "tot_deform_3D.png")
+if os.path.exists(mechanical_solver_output):
+    mechanical.download(mechanical_solver_output, target_dir=str(workdir))
+    # display_image(str(workdir / "tot_deform_3D.png"))    # bypass so it won't fail on github build
+    os.remove(str(workdir / "tot_deform_3D.png"))
 
 #%%
-# download image
+# Download the Mechanical solver output file for the Unbalance Response Analysis and print its content.
 
-if image_path_server != "":
-    local_file_path_list = mechanical.download(
-        image_path_server, target_dir=current_directory
-    )
-    image_local_path = local_file_path_list[0]
-    print(f"Local image path : {image_local_path}")
-
-    # display_image(image_local_path)
-
-# Specify the Mechanical directory for the Unbalance Response Analysis and fetch the working directory path.
-# Download the solver output file (`solve.out`) from the server to the client's current working directory and print its contents.
-
-mechanical.run_python_script("solve_dir=ExtAPI.DataModel.AnalysisList[3].WorkingDir")
-result_solve_dir_server = mechanical.run_python_script("solve_dir")
-print(f"All solver files are stored on the server at: {result_solve_dir_server}")
-
-solve_out_path = os.path.join(result_solve_dir_server, "solve.out")
-
-def write_file_contents_to_console(path):
-    """Write file contents to console."""
-    with open(path, "rt") as file:
-        for line in file:
-            print(line, end="")
-
-if os.path.exists(solve_out_path):
-    mechanical.download(solve_out_path, target_dir=current_directory)
-    solve_out_local_path = os.path.join(current_directory, "solve.out")
-    write_file_contents_to_console(solve_out_local_path)
-    os.remove(solve_out_local_path)
-else:
-    print(f"error: solver output file {solve_out_path} was not generated.")
+mechanical_solver_dir = mechanical.run_python_script("ExtAPI.DataModel.AnalysisList[3].WorkingDir")
+mechanical_solver_output = os.path.join(mechanical_solver_dir, "solve.out")
+mechanical.download(mechanical_solver_output, target_dir=str(workdir))
+with open(str(workdir / "solve.out"), "r") as f:
+    print(f.read())
+os.remove(str(workdir / "solve.out"))
 
 #%%
-# Download all the files from the server to the current working directory for the 3D rotor model.
-# Verify the source path for the directory and copy all files from the server to the client.
-
-import glob
-import shutil
-
-target_dir2 = current_directory
-print(f"Files to be copied from server path at: {target_dir2}")
-print(f"All the solver files are stored on the server at: {result_solve_dir_server}")
-
-source_dir = result_solve_dir_server
-destination_dir = target_dir2
-
-for file in glob.glob(source_dir + '/*'):
-    shutil.copy(file, destination_dir)
-
-#%%
-# Finally, call the `exit` method on both the PyMechanical and Workbench clients to gracefully shut down the services.
+# Shutdown the Mechanical server
 
 mechanical.exit()
+
+#%%
+# Save, archive and download the Workbench project including all Mechanical files
+
+# wb.download_project_archive("test_name", show_progress=True)    # comment it out for performance
+
+#%%
+# Finally, call the `exit` method on PyWorkbench to gracefully shut down the service.
+
 wb.exit()

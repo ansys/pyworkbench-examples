@@ -67,13 +67,14 @@ wb = launch_workbench(
 #%%
 # This command demonstrates how to download files from the server using a wildcard.
 # The `download_file` method is used to fetch all files matching the pattern `server1.*` from the server to the client.
+# If there are multiple source files, the downloaded will be a zip of the files.
 
-downloaded1 = wb.download_file('server1.*')
+downloaded_file_name1 = wb.download_file('server1.*')
 
 #%%
 # This command downloads the entire contents of the server directory to an alternative local directory specified by `alternative_target_dir`.
 
-downloaded2 = wb.download_file('*', target_dir=alternative_target_dir)
+downloaded_file_name2 = wb.download_file('*', target_dir=alternative_target_dir)
 
 #%%
 # This command shows how to upload files to the server using wildcards.
@@ -90,30 +91,32 @@ wb.upload_file(os.path.join(alternative_target_dir, 'app.py'), 'non_existing_fil
 #%%
 # This segment sets up a log file for the script execution.
 # The `set_log_file` method directs the logs to a file on client side, and `run_script_file` executes a script with `info` log level.
-# The output of the script is printed to the console.
+# The server log when running the script is written to the log file.
 
 log_file_name = 'wblog.txt'
 wb.set_log_file(log_file_name)
-print(wb.run_script_file('wb.wbjn', log_level='info'))
+wb.run_script_file('wb.wbjn', log_level='info')
 
 #%%
 # To change the logging configuration, we first disable the log file using `reset_log_file`.
-# The console log level is then set to `info` using `set_console_log_level`.
-# The script is run again with the same log level, and the output is printed.
+# With that, the server log is now written to the console instead of a log file.
+# The log level is again set to `info` using `set_console_log_level`.
+# The script is run again and the server log should now be printed on the console.
 
 wb.reset_log_file()
 wb.set_console_log_level('info')
-print(wb.run_script_file('wb.wbjn', log_level='info'))
+wb.run_script_file('wb.wbjn', log_level='info')
 
 #%%
-# In this step, the console log level is set to `error`, making the logging more restrictive.
-# The script is executed again, and only error-level logs are shown.
+# Now we set the console log level to `error` instead of `info`, which makes the logging more restrictive.
+# The script is executed again. Although the server script is run with `info` level logging, only those
+log messages with `error` level or above are shown on the console.
 
 wb.set_console_log_level('error')
-print(wb.run_script_file('wb.wbjn', log_level='info'))
+wb.run_script_file('wb.wbjn', log_level='info')
 
 #%%
-# Finally, we exit PyWorkbench session. The server will be closed as well since it was launched from
-# the client.
+# Finally, we exit PyWorkbench client session. The server will be shut down given that it was started
+# by the client.
 
 wb.exit()

@@ -35,6 +35,17 @@ import pathlib
 from ansys.mechanical.core import connect_to_mechanical
 from ansys.workbench.core import launch_workbench
 
+#%% Utility to display a local image file                                                                          
+def display_image(local_path):
+    from matplotlib import image as mpimg
+    from matplotlib import pyplot as plt
+
+    image1 = mpimg.imread(local_path)
+    plt.figure(figsize=(15, 15))
+    plt.axis("off")
+    plt.imshow(image1)
+    plt.show()
+
 #%%
 # Launch the Workbench service on a remote host machine, specifying the remote host machine name and user login credentials.
 # Define several directories that will be used during the session.
@@ -57,103 +68,49 @@ wb.upload_file_from_example_repo("cyclic-symmetry-analysis/cdb/sector_model.cdb"
 
 #%%
 # Execute a Workbench script (`project.wbjn`) to define the project and load the geometry using the `run_script_file` method.
-# The `set_log_file` method is used to direct the logs to `wb_log_file.log`.
-# The name of the system created is stored in `sys_name` and printed.
+# The name of the system created is stored in `sys_name`.
 
-log_path = 'wblog.txt'
-wb.set_log_file(log_path)
-sys_name = wb.run_script_file(str(assets / "project.wbjn"), log_level='info')
-print(sys_name)
+sys_name = wb.run_script_file(str(assets / "project.wbjn"))
 
 #%%
 # Start a PyMechanical server for the system using the `start_mechanical_server` method.
 # Create a PyMechanical client session connected to this server using `connect_to_mechanical`.
-# The project directory is printed to verify the connection.
 
 server_port = wb.start_mechanical_server(system_name=sys_name)
-
 mechanical = connect_to_mechanical(ip='localhost', port=server_port)
 
-print(mechanical.project_directory)
-
 #%%
-# Read and execute the script `cyclic_symmetry_analysis.py` via the PyMechanical client using `run_python_script`.
+# Read and execute the script `cyclic_symmetry_analysis.py` via the PyMechanical client using `run_python_script_from_file`.
 # This script typically contains commands to mesh and solve the model.
 # The output of the script is printed.
 
-with open(scripts / "cyclic_symmetry_analysis.py") as sf:
-    mech_script = sf.read()
-mech_output = mechanical.run_python_script(mech_script)
+mech_output = mechanical.run_python_script_from_file(str(scripts / "cyclic_symmetry_analysis.py"))
 print(mech_output)
 
 #%%
-# Specify the Mechanical directory and run a script to fetch the working directory path.
-# The path where all solver files are stored on the server is printed.
-# Download the solver output file (`solve.out`) from the server to the client's current working directory and print its contents.
+# Download the solver output file (`solve.out`) from the server to the PyWorkbench client's working directory and print its contents.
 
-mechanical.run_python_script("solve_dir=ExtAPI.DataModel.AnalysisList[5].WorkingDir")
-result_solve_dir_server = mechanical.run_python_script("solve_dir")
-print(f"All solver files are stored on the server at: {result_solve_dir_server}")
-
-solve_out_path = os.path.join(result_solve_dir_server, "solve.out")
-
-def write_file_contents_to_console(path):
-    """Write file contents to console."""
-    with open(path, "rt") as file:
-        for line in file:
-            print(line, end="")
-
-current_directory = os.getcwd()
-mechanical.download(solve_out_path, target_dir=current_directory)
-solve_out_local_path = os.path.join(current_directory, "solve.out")
-write_file_contents_to_console(solve_out_local_path)
-os.remove(solve_out_local_path)
+mechanical_solver_dir = mechanical.run_python_script("ExtAPI.DataModel.AnalysisList[5].WorkingDir")
+mechanical_solver_output = os.path.join(mechanical_solver_dir, "solve.out")
+mechanical.download(mechanical_solver_output, target_dir=str(workdir))
+with open(str(workdir / "solve.out"), "r") as f:
+    print(f.read())
+os.remove(str(workdir / "solve.out"))
 
 #%%
-# Specify the Mechanical directory path for images and run a script to fetch the directory path.
-# The path where images are stored on the server is printed.
-# Download an image file (`deformation.png`) from the server to the client's current working directory and display it using `matplotlib`.
+# Download an image file (`deformation.png`) from the Mechanical server to the PyWorkbench client's working directory and display it using `display_image` utility defined above.
 
-from matplotlib import image as mpimg
-from matplotlib import pyplot as plt
-
-mechanical.run_python_script("image_dir=ExtAPI.DataModel.AnalysisList[5].WorkingDir")
-result_image_dir_server = mechanical.run_python_script("image_dir")
-print(f"Images are stored on the server at: {result_image_dir_server}")
-
-def get_image_path(image_name):
-    return os.path.join(result_image_dir_server, image_name)
-
-def display_image(path):
-    print(f"Printing {path} using matplotlib")
-    image1 = mpimg.imread(path)
-    plt.figure(figsize=(15, 15))
-    plt.axis("off")
-    plt.imshow(image1)
-    plt.show()
-
-image_name = "deformation.png"
-image_path_server = get_image_path(image_name)
-
-if image_path_server != "":
-    local_file_path_list = mechanical.download(
-        image_path_server, target_dir=current_directory
-    )
-    image_local_path = local_file_path_list[0]
-    print(f"Local image path : {image_local_path}")
-
-    display_image(image_local_path)
+mechanical_solver_output = os.path.join(mechanical_solver_dir, "deformation.png")
+if os.path.exists(mechanical_solver_output):
+    mechanical.download(mechanical_solver_output, target_dir=str(workdir))
+    display_image(str(workdir / "deformation.png"))
+    os.remove(str(workdir / "deformation.png"))
 
 #%%
-# Download all the files from the server to the current working directory.
-# Verify the source path for the directory and copy all files from the server to the client.
+# If needed, all Mechanical solver files from the server can be downloaded to PyWorkbench client working directory
+# using wildcard file name specification. However, downloading all files is not recommended.
 
-mechanical.run_python_script("solve_dir=ExtAPI.DataModel.AnalysisList[5].WorkingDir")
-result_solve_dir_server = mechanical.run_python_script("solve_dir")
-print(f"All solver files are stored on the server at: {result_solve_dir_server}")
-
-solve_out_path = os.path.join(result_solve_dir_server, "*.*")
-mechanical.download(solve_out_path, target_dir=current_directory)
+mechanical.download(os.path.join(mechanical_solver_dir, "*.*"), target_dir=str(workdir))
 
 #%%
 # Finally, the `exit` method is called on both the PyMechanical and Workbench clients to gracefully shut down the services, ensuring that all resources are properly released.

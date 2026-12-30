@@ -67,21 +67,15 @@ system_name = wb.run_script_file(str(assets / "project.wbjn"))
 #%%
 # Start a PyMechanical service for the specified system using the `start_mechanical_server` method.
 # Create a PyMechanical client connected to this service using `connect_to_mechanical` method.
-# The project directory is printed to verify the connection.
 
 pymech_port = wb.start_mechanical_server(system_name=system_name)
-
 mechanical = connect_to_mechanical(ip='localhost', port=pymech_port)
-print(mechanical.project_directory)
 
 #%%
-# Read and execute the script `solve.py` via the PyMechanical client using `run_python_script`.
+# Execute the script `solve.py` via the PyMechanical client using `run_python_script_from_file`.
 # This script typically contains commands to mesh and solve the model.
-# The output of the script is printed.
 
-with open(scripts / "solve.py") as sf:
-    mech_script = sf.read()
-print(mechanical.run_python_script(mech_script))
+mechanical.run_python_script_from_file(str(scripts / "solve.py"))
 
 #%%
 # Fetch output files (`*solve.out` and `*deformation.png`) from the solver directory to the client's working directory using the `download` method.
@@ -92,7 +86,7 @@ mechanical.download("*deformation.png", target_dir=str(workdir.absolute()))
 #%%
 # Read and print the content of the solver output file (`solve.out`) to the console.
 
-with open(os.path.join(str(workdir.absolute()), "solve.out"), "r") as f:
+with open(str(workdir / "solve.out"), "r") as f:
     print(f.read())
 
 #%%
@@ -101,11 +95,11 @@ with open(os.path.join(str(workdir.absolute()), "solve.out"), "r") as f:
 # The plot is then displayed.
 
 pl = pv.Plotter()
-pl.add_background_image(os.path.join(str(workdir.absolute()), "deformation.png"))
+pl.add_background_image(str(workdir / "deformation.png"))
 pl.show()
 
 #%%
-# Finally, the `exit` method is called on both the PyMechanical and Workbench clients to gracefully shut down the services, ensuring that all resources are properly released.
+# Finally, the `exit` method is called on both the PyMechanical and PyWorkbench clients to gracefully shut down the services, ensuring that all resources are properly released.
 
 mechanical.exit()
 wb.exit()
