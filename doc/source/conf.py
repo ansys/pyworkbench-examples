@@ -90,6 +90,7 @@ sphinx_gallery_conf = {
 
 import zipfile
 
+
 def add_helper_scripts_to_gallery_zips(app):
     _add_scripts_subdirectory(app.srcdir, "basic-examples", "_generated_basic")
     _add_scripts_subdirectory(app.srcdir, "advanced-examples", "_generated_advanced")
