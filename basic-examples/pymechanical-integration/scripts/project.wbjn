@@ -1,0 +1,13 @@
+import json
+import os
+
+# the path to the geometry file
+work_dir = GetServerWorkingDirectory()
+geometry_file = os.path.join(work_dir, "two_pipes.agdb")
+
+# create a mechanical system with the given geometry
+system = GetTemplate(TemplateName="Static Structural", Solver="ANSYS").CreateSystem()
+system.GetContainer(ComponentName="Geometry").SetFile(FilePath=geometry_file)
+
+# output system name
+wb_script_result = json.dumps(system.Name)
