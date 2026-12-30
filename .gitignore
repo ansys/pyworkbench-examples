@@ -71,6 +71,9 @@ instance/
 
 # Sphinx documentation
 doc/_build/
+doc/source/_generated_basic
+doc/source/_generated_advanced
+doc/source/sg_execution_times.rst
 
 # PyBuilder
 .pybuilder/
