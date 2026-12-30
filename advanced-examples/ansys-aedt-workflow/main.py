@@ -57,7 +57,7 @@ wb.upload_file(str(assets / "10_1000_Pulse_short.csv"))
 # Execute a Workbench script (`project.wbjn`) to define the project and load the geometry using the `run_script_file` method.
 # **Note**: For full-scale simulation use `TVR14471_V.wbpz` in line 7 of `project.wbjn`
 
-wb.run_script_file(str(assets / "project.wbjn"))
+wb.run_script_file(str(scripts / "project.wbjn"))
 
 #%%
 # Start a Mechanical and AEDT client sessions to solve the Transient Electro-Thermal Simulation.

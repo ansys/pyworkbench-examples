@@ -50,11 +50,10 @@ def display_image(local_path):
 
 #%%
 # Launch the Workbench service on the local machine using specific options.
-# Define the working directory and subdirectories for assets, scripts, and geometry databases (agdb).
+# Define the working directory and subdirectory for scripts.
 # The `launch_workbench` function starts a Workbench session with the specified directory.
 
 workdir = pathlib.Path("__file__").parent
-assets = workdir / "assets"
 scripts = workdir / "scripts"
 
 wb = launch_workbench(client_workdir=str(workdir.absolute()), use_insecure_connection=True)
@@ -70,7 +69,7 @@ wb.upload_file_from_example_repo("axisymmetric-rotor/agdb/rotor_3d_model.agdb")
 # Execute a Workbench script (`project.wbjn`) to define the project and load the geometry.
 # The names of the newly created Mechanical systems are returned.
 
-sys_names = wb.run_script_file(str(assets / "project.wbjn"))
+sys_names = wb.run_script_file(str(scripts / "project.wbjn"))
 three_d_solid_system = sys_names[0]
 axi_symm_system = sys_names[1]
 

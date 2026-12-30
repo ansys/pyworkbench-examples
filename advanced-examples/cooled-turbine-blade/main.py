@@ -56,12 +56,10 @@ def display_image(local_path):
 # Launch the Workbench service on the local machine, using some options.
 # Define several directories that will be used during the session.
 # `workdir` is set to the parent directory of the current file.
-# `assets`, `scripts`, and `wbpz` are subdirectories within the working directory.
+# `scripts` is a subdirectory within the working directory.
 # The `launch_workbench` function is called to start a Workbench session with specified directory.
 
 workdir = pathlib.Path("__file__").parent
-
-assets = workdir / "assets"
 scripts = workdir / "scripts"
 
 wb = launch_workbench(show_gui=True,client_workdir=str(workdir.absolute()), use_insecure_connection=True)
@@ -77,7 +75,7 @@ wb.upload_file_from_example_repo("cooled-turbine-blade/wbpz/cooled_turbine_blade
 # Execute a Workbench script (`project.wbjn`) to define the project and load the geometry using the `run_script_file` method.
 # The name of the system created is stored in `sys_name`.
 
-sys_name = wb.run_script_file(str(assets / "project.wbjn"))
+sys_name = wb.run_script_file(str(scripts / "project.wbjn"))
 
 #%%
 # Start a PyMechanical server for the system using the `start_mechanical_server` method.

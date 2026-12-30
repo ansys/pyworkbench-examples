@@ -55,8 +55,7 @@ from ansys.workbench.core import launch_workbench
 
 workdir = pathlib.Path("__file__").parent
 assets = workdir / "assets"
-scdoc = assets /"scdoc"
-jou = assets / "jou"
+scripts = workdir / "scripts"
 
 #%%
 # Launch the workbench session with specified client working directories
@@ -67,16 +66,16 @@ wb = launch_workbench(client_workdir=str(workdir.absolute()), use_insecure_conne
 # Uploading the input data
 # Upload several input files (Geometry, Ansys Fluent simulation setup and solve journal files ), which will be transferred to the host.
 
-wb.upload_file(str(scdoc / "mixing_elbow.scdoc"))
-wb.upload_file(str(jou / "setup.jou"))
-wb.upload_file(str(jou / "solve.jou"))
+wb.upload_file(str(assets / "mixing_elbow.scdoc"))
+wb.upload_file(str(scripts / "setup.jou"))
+wb.upload_file(str(scripts / "solve.jou"))
 
 #%%
 # Executing a workbench script
 # This will configure the workbench project schematic. This file is Ansys Workbench recorded journal file (Python Script). This can be easily configured as per requirement.
 # >Note: For a better understanding of how meshing, setup, and solve workflows are being utilized, please refer to the project.wbjn file.
 
-wb.run_script_file(str(assets / "project.wbjn"))
+wb.run_script_file(str(scripts / "project.wbjn"))
 
 #%%
 # Downloading output files to the client-side working directory

@@ -42,13 +42,11 @@ from ansys.workbench.core import launch_workbench
 #%%
 # Define several directories that will be used during the session.
 # `workdir` is set to the parent directory of the current file.
-# `assets`, `scripts`, and `agdb` are subdirectories within the working directory.
+# `scripts` is a subdirectory within the working directory.
 # The `launch_workbench` function is called to start a Workbench session with specified directories.
 
 workdir = pathlib.Path("__file__").parent
-assets = workdir / "assets"
 scripts = workdir / "scripts"
-agdb = workdir / "agdb"
 
 wb = launch_workbench(client_workdir=str(workdir.absolute()), use_insecure_connection=True)
 
@@ -61,7 +59,7 @@ wb.upload_file_from_example_repo("pymechanical-integration/agdb/two_pipes.agdb")
 # Execute a Workbench script (`project.wbjn`) to create a mechanical system and load the geometry using the `run_script_file` method.
 # The name of the system created is stored in `system_name`.
 
-system_name = wb.run_script_file(str(assets / "project.wbjn"))
+system_name = wb.run_script_file(str(scripts / "project.wbjn"))
 
 #%%
 # Start a PyMechanical service for the specified system using the `start_mechanical_server` method.

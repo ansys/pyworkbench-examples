@@ -38,12 +38,12 @@ from ansys.workbench.core import launch_workbench
 # Launch the Workbench service on the local machine, using some options.
 # Define several directories that will be used during the session.
 # `workdir` is set to the parent directory of the current file.
-# `assets`, `scripts`, and `wbpz` are subdirectories within the working directory.
+# `scripts` is a subdirectory within the working directory.
 # The `launch_workbench` function is called to start a Workbench session with specified directory.
 
 workdir = pathlib.Path("__file__").parent
 
-assets = workdir / "assets"
+scripts = workdir / "scripts"
 
 wb = launch_workbench(client_workdir=str(workdir.absolute()), use_insecure_connection=True)
 
@@ -57,7 +57,7 @@ wb.upload_file_from_example_repo('material-designer-workflow/wbpz/MatDesigner.wb
 # Execute a Workbench script (`project.wbjn`) to define the project and load the geometry
 # using the `run_script_file` method.
 
-wb.run_script_file(str(assets / "project.wbjn"))
+wb.run_script_file(str(scripts / "project.wbjn"))
 
 #%%
 # Prepare the Workbench command template to make modifications to the material property,

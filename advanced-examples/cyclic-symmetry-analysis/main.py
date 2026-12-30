@@ -51,12 +51,10 @@ def display_image(local_path):
 # Launch the Workbench service on a remote host machine, specifying the remote host machine name and user login credentials.
 # Define several directories that will be used during the session.
 # `workdir` is set to the parent directory of the current file.
-# `assets`, `scripts`, and `cdb` are subdirectories within the working directory.
+# `scripts` is a subdirectory within the working directory.
 # The `launch_workbench` function is called to start a Workbench session with specified directory.
 
 workdir = pathlib.Path("__file__").parent
-
-assets = workdir / "assets"
 scripts = workdir / "scripts"
 
 wb = launch_workbench(client_workdir=str(workdir.absolute()), use_insecure_connection=True)
@@ -71,7 +69,7 @@ wb.upload_file_from_example_repo("cyclic-symmetry-analysis/cdb/sector_model.cdb"
 # Execute a Workbench script (`project.wbjn`) to define the project and load the geometry using the `run_script_file` method.
 # The name of the system created is stored in `sys_name`.
 
-sys_name = wb.run_script_file(str(assets / "project.wbjn"))
+sys_name = wb.run_script_file(str(scripts / "project.wbjn"))
 
 #%%
 # Start a PyMechanical server for the system using the `start_mechanical_server` method.
@@ -104,7 +102,7 @@ os.remove(str(workdir / "solve.out"))
 mechanical_solver_output = os.path.join(mechanical_solver_dir, "deformation.png")
 if os.path.exists(mechanical_solver_output):
     mechanical.download(mechanical_solver_output, target_dir=str(workdir))
-    display_image(str(workdir / "deformation.png"))
+    # display_image(str(workdir / "deformation.png"))   # enable this line only for interactive run
     os.remove(str(workdir / "deformation.png"))
 
 #%%

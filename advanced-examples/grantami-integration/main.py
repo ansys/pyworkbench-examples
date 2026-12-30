@@ -75,7 +75,6 @@ def display_image(local_path):
 
 workdir = pathlib.Path("__file__").parent
 scripts = workdir / "scripts"
-assets = workdir / "assets"
 
 #%%
 # Launch Workbench as a service; using some options
@@ -150,7 +149,7 @@ wb.upload_file("Structural steel, ASTM A500 Grade A.xml")
 #%%
 # Run a Workbench script to define the project workflow and reads material data exported from Granta MI
 
-sys_name = wb.run_script_file(str((assets / "project.wbjn").absolute()))
+sys_name = wb.run_script_file(str((scripts / "project.wbjn").absolute()))
 
 #%%
 # Start PyMechanical server on the system, then create a PyMechanical client session to solve Inverse analysis on NASA 67 Fan Blade Model
