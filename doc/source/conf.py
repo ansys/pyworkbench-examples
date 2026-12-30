@@ -36,7 +36,6 @@ extensions = [
     "myst_parser",
 ]
 
-
 templates_path = ['_templates']
 exclude_examples = ["grantami-integration", "pymechanical-integration", "cyclic-symmetry-analysis", "pyfluent-workflow", "ansys-aedt-workflow", "ansys-fluent-workflow", "axisymmetric-rotor", "cooled-turbine-blade", "logging"]
 
@@ -52,7 +51,6 @@ source_suffix = {
     ".rst": "restructuredtext",
     ".md": "markdown",
 }
-
 
 # -- Options for HTML output -------------------------------------------------
 
@@ -87,3 +85,30 @@ sphinx_gallery_conf = {
      'plot_gallery': 'False',                                              # build doc w/out running scripts
      'only_warn_on_example_error': True,                                   # doc build survives script error
 }
+
+# -- Append additional helper scripts to the downloadable zip ----------------
+
+import zipfile
+
+
+def add_helper_scripts_to_gallery_zips(app):
+    _add_scripts_subdirectory(app.srcdir, "basic-examples", "_generated_basic")
+    _add_scripts_subdirectory(app.srcdir, "advanced-examples", "_generated_advanced")
+
+def _add_scripts_subdirectory(conf_dir, example_dirname, generated_dirname):
+    source_dir = pathlib.Path(conf_dir) / f"../../{example_dirname}"
+    examples = [ex for ex in source_dir.iterdir() if ex.is_dir() and (ex / "scripts").is_dir()]
+    output_dir = pathlib.Path(conf_dir) / generated_dirname
+
+    all_example_zip = output_dir / f"{generated_dirname}_python.zip"
+    with zipfile.ZipFile(all_example_zip, "a", compression=zipfile.ZIP_DEFLATED) as allz:
+        for ex in examples:
+            this_example_zip = output_dir / ex.name / "main.zip"
+            with zipfile.ZipFile(this_example_zip, "a", compression=zipfile.ZIP_DEFLATED) as thisz:
+                for f in (ex / "scripts").glob("*"):
+                    if f.is_file():
+                        allz.write(f, f.relative_to(source_dir))
+                        thisz.write(f, f.relative_to(ex))
+
+def setup(app):
+    app.connect("builder-inited", add_helper_scripts_to_gallery_zips)
