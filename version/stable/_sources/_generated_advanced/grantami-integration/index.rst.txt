@@ -1,0 +1,48 @@
+
+
+.. _sphx_glr__generated_advanced_grantami-integration:
+
+Granta MI integration
+---------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Mechanical Use Case: Inverse-Solving Analysis of a Rotor Fan Blade with Disk">
+
+.. only:: html
+
+  .. image:: /_generated_advanced/grantami-integration/images/thumb/sphx_glr_main_thumb.png
+    :alt:
+
+  :doc:`/_generated_advanced/grantami-integration/main`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">PyWorkbench: PyMechanical-Granta MI STK Example (NASA Rotor67 Fan Blade Model - Inverse Solve)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /_generated_advanced/grantami-integration/main
+

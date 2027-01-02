@@ -1,0 +1,48 @@
+
+
+.. _sphx_glr__generated_basic_ansys-fluent-workflow:
+
+FLUENT workflow
+---------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This examples utilizes Workbench script, Fluent TUI journal files to set up and solve Fluent simulation.">
+
+.. only:: html
+
+  .. image:: /_generated_basic/ansys-fluent-workflow/images/thumb/sphx_glr_main_thumb.png
+    :alt:
+
+  :doc:`/_generated_basic/ansys-fluent-workflow/main`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Workbench Fluent workflow</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /_generated_basic/ansys-fluent-workflow/main
+

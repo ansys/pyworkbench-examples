@@ -1,0 +1,48 @@
+
+
+.. _sphx_glr__generated_advanced_pyfluent-workflow:
+
+PyFluent integration
+--------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example sets up and solves a three-dimensional turbulent fluid flow and heat transfer problem in a mixing elbow, which is common in piping systems in power plants and process industries. Predicting the flow field and temperature field in the area of the mixing region is important to designing the junction properly.">
+
+.. only:: html
+
+  .. image:: /_generated_advanced/pyfluent-workflow/images/thumb/sphx_glr_main_thumb.png
+    :alt:
+
+  :doc:`/_generated_advanced/pyfluent-workflow/main`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Integrating PyFluent with PyWorkbench</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /_generated_advanced/pyfluent-workflow/main
+

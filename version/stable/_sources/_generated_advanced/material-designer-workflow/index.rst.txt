@@ -1,0 +1,48 @@
+
+
+.. _sphx_glr__generated_advanced_material-designer-workflow:
+
+Material Designer
+-----------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the process of sending user-defined parameter values to a parameterized analysis and receive the corresponding simulation output via PyWorkbench on a local machine.">
+
+.. only:: html
+
+  .. image:: /_generated_advanced/material-designer-workflow/images/thumb/sphx_glr_main_thumb.png
+    :alt:
+
+  :doc:`/_generated_advanced/material-designer-workflow/main`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Material Designer workflow in Workbench</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /_generated_advanced/material-designer-workflow/main
+

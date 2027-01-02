@@ -1,0 +1,323 @@
+:orphan:
+
+Advanced Examples
+=================
+A collection of examples showcasing complex workflows generated with PyWorkbench and other PyAnsys libraries.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+AEDT workflow
+-------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates using Workbench and Electronic Desktop to solve highly non-linear Diode response subjected to high thermal load and mechanical stresses via uploading files and executing scripts.">
+
+.. only:: html
+
+  .. image:: /_generated_advanced/ansys-aedt-workflow/images/thumb/sphx_glr_main_thumb.png
+    :alt:
+
+  :doc:`/_generated_advanced/ansys-aedt-workflow/main`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Transient Electro-Thermal Simulation of Transient Voltage Suppression (TVS) Diodes</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Axisymmetric rotor
+------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates running PyWorkbench service to solve rotor models using PyMechanical. It includes steps for uploading files, executing scripts, downloading results, and displaying output images.">
+
+.. only:: html
+
+  .. image:: /_generated_advanced/axisymmetric-rotor/images/thumb/sphx_glr_main_thumb.png
+    :alt:
+
+  :doc:`/_generated_advanced/axisymmetric-rotor/main`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Solve both 2D general axisymmetric rotor and 3D rotor models</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Cooled turbine blade
+--------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates using PyWorkbench client to upload project files, run scripts, and handle output files. It also includes launching PyMechanical to solve models and visualize results.">
+
+.. only:: html
+
+  .. image:: /_generated_advanced/cooled-turbine-blade/images/thumb/sphx_glr_main_thumb.png
+    :alt:
+
+  :doc:`/_generated_advanced/cooled-turbine-blade/main`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Cooled turbine blade using PyWorkbench/PyMechanical</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Cyclic symmetry analysis
+------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates using PyWorkbench to manage projects on a remote host, run scripts, and handle output files. It covers launching services, uploading files, executing scripts, and visualizing results using PyMechanical.">
+
+.. only:: html
+
+  .. image:: /_generated_advanced/cyclic-symmetry-analysis/images/thumb/sphx_glr_main_thumb.png
+    :alt:
+
+  :doc:`/_generated_advanced/cyclic-symmetry-analysis/main`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Cyclic symmetry analysis with PyWorkbench/PyMechanical</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Granta MI integration
+---------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Mechanical Use Case: Inverse-Solving Analysis of a Rotor Fan Blade with Disk">
+
+.. only:: html
+
+  .. image:: /_generated_advanced/grantami-integration/images/thumb/sphx_glr_main_thumb.png
+    :alt:
+
+  :doc:`/_generated_advanced/grantami-integration/main`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">PyWorkbench: PyMechanical-Granta MI STK Example (NASA Rotor67 Fan Blade Model - Inverse Solve)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Material Designer
+-----------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the process of sending user-defined parameter values to a parameterized analysis and receive the corresponding simulation output via PyWorkbench on a local machine.">
+
+.. only:: html
+
+  .. image:: /_generated_advanced/material-designer-workflow/images/thumb/sphx_glr_main_thumb.png
+    :alt:
+
+  :doc:`/_generated_advanced/material-designer-workflow/main`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Material Designer workflow in Workbench</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+PyFluent integration
+--------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example sets up and solves a three-dimensional turbulent fluid flow and heat transfer problem in a mixing elbow, which is common in piping systems in power plants and process industries. Predicting the flow field and temperature field in the area of the mixing region is important to designing the junction properly.">
+
+.. only:: html
+
+  .. image:: /_generated_advanced/pyfluent-workflow/images/thumb/sphx_glr_main_thumb.png
+    :alt:
+
+  :doc:`/_generated_advanced/pyfluent-workflow/main`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Integrating PyFluent with PyWorkbench</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /_generated_advanced/ansys-aedt-workflow/index.rst
+   /_generated_advanced/axisymmetric-rotor/index.rst
+   /_generated_advanced/cooled-turbine-blade/index.rst
+   /_generated_advanced/cyclic-symmetry-analysis/index.rst
+   /_generated_advanced/grantami-integration/index.rst
+   /_generated_advanced/material-designer-workflow/index.rst
+   /_generated_advanced/pyfluent-workflow/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: _generated_advanced_python.zip </_generated_advanced/_generated_advanced_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: _generated_advanced_jupyter.zip </_generated_advanced/_generated_advanced_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

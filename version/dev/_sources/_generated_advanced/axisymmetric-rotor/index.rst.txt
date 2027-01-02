@@ -1,0 +1,48 @@
+
+
+.. _sphx_glr__generated_advanced_axisymmetric-rotor:
+
+Axisymmetric rotor
+------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates running PyWorkbench service to solve rotor models using PyMechanical. It includes steps for uploading files, executing scripts, downloading results, and displaying output images.">
+
+.. only:: html
+
+  .. image:: /_generated_advanced/axisymmetric-rotor/images/thumb/sphx_glr_main_thumb.png
+    :alt:
+
+  :doc:`/_generated_advanced/axisymmetric-rotor/main`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Solve both 2D general axisymmetric rotor and 3D rotor models</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /_generated_advanced/axisymmetric-rotor/main
+

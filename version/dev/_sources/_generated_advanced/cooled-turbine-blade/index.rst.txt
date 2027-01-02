@@ -1,0 +1,48 @@
+
+
+.. _sphx_glr__generated_advanced_cooled-turbine-blade:
+
+Cooled turbine blade
+--------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates using PyWorkbench client to upload project files, run scripts, and handle output files. It also includes launching PyMechanical to solve models and visualize results.">
+
+.. only:: html
+
+  .. image:: /_generated_advanced/cooled-turbine-blade/images/thumb/sphx_glr_main_thumb.png
+    :alt:
+
+  :doc:`/_generated_advanced/cooled-turbine-blade/main`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Cooled turbine blade using PyWorkbench/PyMechanical</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /_generated_advanced/cooled-turbine-blade/main
+

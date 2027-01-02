@@ -1,0 +1,64 @@
+
+:orphan:
+
+.. _sphx_glr_sg_execution_times:
+
+
+Computation times
+=================
+**00:00.000** total execution time for 10 files **from all galleries**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr__generated_advanced_ansys-aedt-workflow_main.py` (``../../advanced-examples/ansys-aedt-workflow/main.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr__generated_advanced_axisymmetric-rotor_main.py` (``../../advanced-examples/axisymmetric-rotor/main.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr__generated_advanced_cooled-turbine-blade_main.py` (``../../advanced-examples/cooled-turbine-blade/main.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr__generated_advanced_cyclic-symmetry-analysis_main.py` (``../../advanced-examples/cyclic-symmetry-analysis/main.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr__generated_advanced_grantami-integration_main.py` (``../../advanced-examples/grantami-integration/main.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr__generated_advanced_material-designer-workflow_main.py` (``../../advanced-examples/material-designer-workflow/main.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr__generated_advanced_pyfluent-workflow_main.py` (``../../advanced-examples/pyfluent-workflow/main.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr__generated_basic_ansys-fluent-workflow_main.py` (``../../basic-examples/ansys-fluent-workflow/main.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr__generated_basic_basic-operations_main.py` (``../../basic-examples/basic-operations/main.py``)
+     - 00:00.000
+     - 0.0
+   * - :ref:`sphx_glr__generated_basic_pymechanical-integration_main.py` (``../../basic-examples/pymechanical-integration/main.py``)
+     - 00:00.000
+     - 0.0

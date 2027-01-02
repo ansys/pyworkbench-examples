@@ -1,0 +1,48 @@
+
+
+.. _sphx_glr__generated_advanced_ansys-aedt-workflow:
+
+AEDT workflow
+-------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates using Workbench and Electronic Desktop to solve highly non-linear Diode response subjected to high thermal load and mechanical stresses via uploading files and executing scripts.">
+
+.. only:: html
+
+  .. image:: /_generated_advanced/ansys-aedt-workflow/images/thumb/sphx_glr_main_thumb.png
+    :alt:
+
+  :doc:`/_generated_advanced/ansys-aedt-workflow/main`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Transient Electro-Thermal Simulation of Transient Voltage Suppression (TVS) Diodes</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /_generated_advanced/ansys-aedt-workflow/main
+
